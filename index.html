@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF7EE">
-<title>왕초보 영어 발음 체크 · 12월 3일 (3문장 + 내 아침 이야기)</title>
-<meta name="description" content="오늘의 왕초보 영어 3문장(비 오는 날 따뜻한 차 한잔)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
+<title>왕초보 영어 발음 체크 · 12월 4일 (3문장 + 내 아침 이야기)</title>
+<meta name="description" content="오늘의 왕초보 영어 3문장(맑은 금요일 · 주말 인사)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
 <style>
 /* ==========================================================
    왕초보 영어 발음 체크 학습기 · 단일 HTML
@@ -233,8 +233,8 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <header>
     <div class="topline">
-      <span class="badge">🔥 14일 연속</span>
-      <span class="badge plain">2026. 12. 3. 목요일</span>
+      <span class="badge">🔥 15일 연속</span>
+      <span class="badge plain">2026. 12. 4. 금요일</span>
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
@@ -257,7 +257,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>비 오는 날 따뜻한 차 한잔</small>
+      오늘의 3문장<small>맑은 금요일 · 주말 인사</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 1일 아침 4문장</small>
@@ -283,41 +283,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-03";
+  var TODAY = "2026-12-04";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 비 오는 날 따뜻한 차 한잔 · 2026년 12월 3일 (14일 연속)",
+      note: "오늘의 3문장 · 맑은 금요일 · 주말 인사 · 2026년 12월 4일 (15일 연속)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "It is raining outside.",
-          ipa: "/ɪt ɪz ˈreɪnɪŋ aʊtˈsaɪd/",
-          ko: '잇 이즈 <b>레이</b>닝 아웃<b>사</b>이드 ↘',
-          mean: "밖에 비가 와요.",
-          tag: "비 오는 날 ①",
-          chips: [["It","날씨가"],["is raining","비 오고 있다"],["outside","밖에"]],
-          tip: "<b>It is</b>는 ‘잇 이즈’로 붙여 읽어요. <b>raining</b>은 <b>‘레이’</b>를 세게, <b>outside</b>는 ‘아웃-<b>사</b>-이드’로 끝을 살짝 올려요."
+          en: "It is sunny today.",
+          ipa: "/ɪt ɪz ˈsʌni təˈdeɪ/",
+          ko: '잇 이즈 <b>써</b>니 터<b>데이</b> ↘',
+          mean: "오늘 날씨 화창해요.",
+          tag: "맑은 금요일 ①",
+          chips: [["It is","날씨가 ~이다"],["sunny","화창한"],["today","오늘"]],
+          tip: "<b>It is</b>는 ‘잇 이즈’로 붙여 읽어요. <b>sunny</b>는 <b>‘써’</b>에 힘을 주고, <b>today</b>는 ‘터-<b>데이</b>’로 끝을 살짝 올려요."
         },
         {
-          en: "Let's drink warm tea.",
-          ipa: "/lets drɪŋk wɔːrm tiː/",
-          ko: '<b>렛츠</b> <b>드링크</b> <b>웜</b> <b>티</b> ↘',
-          mean: "따뜻한 차 마셔요.",
-          tag: "차 한잔 ②",
-          chips: [["Let's","~하자"],["drink","마시다"],["warm tea","따뜻한 차"]],
-          tip: "<b>Let's</b>는 ‘렛츠’로 한 번에. <b>drink</b>의 r은 ‘드르잉크’처럼 굴리고, <b>warm</b>의 r은 ‘워’를 길게 늘여 ‘웜’."
+          en: "Have a great weekend.",
+          ipa: "/hæv ə ɡreɪt ˈwiːkend/",
+          ko: '해브 어 <b>그레</b>이트 <b>위</b>켄드 ↘',
+          mean: "즐거운 주말 보내세요.",
+          tag: "주말 인사 ②",
+          chips: [["Have","보내세요"],["a great","좋은"],["weekend","주말"]],
+          tip: "<b>Have a</b>는 ‘해브 어’로 이어 읽어요. <b>great</b>는 <b>‘그레’</b>를 세게, <b>weekend</b>는 <b>‘위’</b>를 길게 늘이고 ‘켄드’는 짧게."
         },
         {
-          en: "Stay warm and dry.",
-          ipa: "/steɪ wɔːrm ænd draɪ/",
-          ko: '<b>스테이</b> <b>웜</b> 앤드 <b>드라이</b> ↘',
-          mean: "따뜻하고 보송하게 지내세요.",
-          tag: "안부 인사 ③",
-          chips: [["Stay","유지하다"],["warm","따뜻하게"],["and dry","보송하게"]],
-          tip: "<b>Stay</b>는 ‘스테이’로 t를 살짝. <b>and</b>는 약하게 ‘앤드’, <b>dry</b>는 ‘드라이’로 r을 굴려요."
+          en: "See you on Monday.",
+          ipa: "/siː juː ɒn ˈmʌndeɪ/",
+          ko: '씨 유 온 <b>먼</b>데이 ↘',
+          mean: "월요일에 봐요.",
+          tag: "월요일 약속 ③",
+          chips: [["See you","만나요"],["on","~에 (요일 앞)"],["Monday","월요일"]],
+          tip: "<b>See you</b>는 ‘씨 유’로 붙여 읽어요. <b>on</b>은 약하게 ‘온’, <b>Monday</b>는 <b>‘먼’</b>에 힘을 주고 ‘데이’는 살짝 올려요."
         }
       ]
     },
