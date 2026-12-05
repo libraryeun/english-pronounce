@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF7EE">
+<title>한국어 발음·낭독 체크 · 이중모음 · 도서관 낱말</title>
+<meta name="description" content="이중모음(와·왜·외·위·의·워·웨)과 헷갈리는 낱말, 도서관 문장을 듣고 따라 말하고, 녹음해서 내 목소리를 듣고, 음성인식으로 발음을 확인하는 단일 HTML 학습기.">
+<style>
+/* ==========================================================
+   한국어 발음·낭독 체크 · 단일 HTML
+   외부 라이브러리 없음 · Web Speech API / MediaRecorder
+   큰 글씨 · 눈부심 없는 종이색 배경 · 넓은 터치
+   ========================================================== */
+:root{
+  --paper:#FBF7EE;
+  --card:#FFFFFF;
+  --ink:#23201B;
+  --ink-2:#5A5348;
+  --ink-3:#8A8172;
+  --line:#E7DECB;
+  --line-2:#D9CCB3;
+  --green:#2F6B4F;
+  --green-d:#245540;
+  --green-s:#E7F1EA;
+  --blue:#2C5C7A;
+  --blue-s:#E7EEF4;
+  --orange:#B9642A;
+  --orange-s:#FBEDE2;
+  --red:#B3392C;
+  --shadow:0 8px 22px rgba(74,60,38,.08);
+  --shadow-sm:0 2px 6px rgba(74,60,38,.06);
+  --r:18px;
+  --sans:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","NanumGothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+html.big{font-size:19.5px}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(900px 420px at 50% -8%, #FFFDF8 0%, rgba(255,253,248,0) 62%),
+    linear-gradient(180deg,#F7F1E4 0%, #F3ECDC 100%);
+  min-height:100vh;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:700px;margin:0 auto;padding:0 14px 60px}
+
+/* ---------- header ---------- */
+header{padding:22px 2px 6px}
+.topline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#FFF1DE;border:1px solid #EBD3AF;color:#8A5220;
+  font-size:.82rem;font-weight:800;padding:5px 11px;border-radius:999px;
+}
+.badge.plain{background:#EFEADD;border-color:#DED3BC;color:#5A5348}
+h1{
+  font-size:1.6rem;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;font-weight:900;
+}
+h1 .small{display:block;font-size:.86rem;font-weight:700;color:var(--ink-2);letter-spacing:0;margin-top:6px;line-height:1.55}
+.bigbtn{
+  margin-left:auto;border:1.5px solid var(--line-2);background:#fff;border-radius:12px;
+  min-height:44px;padding:6px 12px;font-size:.86rem;font-weight:800;color:var(--ink-2);box-shadow:var(--shadow-sm);
+}
+.bigbtn:active{transform:scale(.97)}
+
+/* ---------- guide ---------- */
+.guide{
+  margin:14px 0 6px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 14px;box-shadow:var(--shadow-sm);
+}
+.guide h2{margin:0 0 8px;font-size:.86rem;color:var(--ink-3);letter-spacing:.04em;font-weight:800}
+.steps{display:grid;grid-template-columns:1fr;gap:7px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:8px;font-size:.93rem;color:var(--ink-2);font-weight:700;line-height:1.45}
+.steps b.n{
+  flex:0 0 22px;height:22px;border-radius:50%;background:var(--green-s);color:var(--green);
+  display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;
+}
+.allplay{margin-top:11px;width:100%}
+
+/* ---------- notice ---------- */
+.notice{
+  margin:10px 0 0;border-radius:14px;padding:11px 13px;font-size:.88rem;line-height:1.55;
+  background:var(--orange-s);border:1px solid #EFD6BF;color:#7A4A20;font-weight:700;
+}
+.notice b{font-weight:900}
+.notice[hidden]{display:none}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky;top:0;z-index:20;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;
+  padding:8px 0 9px;margin:6px 0 0;
+  background:linear-gradient(180deg,#F7F1E4 0%, #F7F1E4 74%, rgba(247,241,228,.88) 100%);
+}
+.tab{
+  min-height:64px;padding:8px 4px;border-radius:14px;border:1.5px solid var(--line-2);
+  background:#fff;color:var(--ink-2);font-size:.9rem;font-weight:900;line-height:1.25;
+  box-shadow:var(--shadow-sm);
+}
+.tab small{display:block;font-size:.7rem;font-weight:800;opacity:.85;margin-top:3px;letter-spacing:0}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px rgba(47,107,79,.25)}
+.tab:active{transform:scale(.985)}
+
+/* ---------- sets & cards ---------- */
+.set[hidden]{display:none}
+.setnote{
+  margin:14px 2px 0;font-size:.88rem;color:var(--ink-2);font-weight:700;line-height:1.6;
+}
+.cards{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 15px 14px;box-shadow:var(--shadow);
+}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.num{
+  flex:0 0 30px;height:30px;border-radius:9px;background:var(--green);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;
+}
+.tag{font-size:.78rem;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+
+.bigrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.big{
+  font-size:2.3rem;line-height:1.2;font-weight:900;letter-spacing:-.01em;color:var(--ink);
+}
+.big.letter{font-size:2.9rem;color:var(--green-d)}
+.big.long{font-size:1.62rem;line-height:1.35}
+.rom{font-size:1.02rem;color:var(--ink-2);font-weight:800;letter-spacing:.01em}
+.mouth{font-size:1.02rem;margin:4px 0 8px;color:var(--green-d);font-weight:700;line-height:1.6}
+.ko-word{font-size:1.5rem;margin:0 0 2px;font-weight:900;color:#17422F;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 13px}
+.chip{
+  display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);
+  background:#FCF9F2;border-radius:999px;padding:4px 10px;font-size:.84rem;color:var(--ink-2);
+  max-width:100%;
+}
+.chip b{color:var(--ink);font-weight:900}
+
+/* ---------- buttons ---------- */
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:54px;padding:10px 6px;border-radius:14px;
+  border:1.5px solid var(--line-2);background:#fff;color:var(--ink);
+  font-size:.96rem;font-weight:800;box-shadow:var(--shadow-sm);
+  transition:transform .06s ease, background .15s;
+  text-align:center;line-height:1.25;
+}
+.btn:active{transform:scale(.975)}
+.btn .ico{font-size:1.06rem;line-height:1}
+.btn.wide{grid-column:1 / -1}
+.btn.speak{border-color:#CBDDD1;background:#F6FBF7;color:var(--green-d)}
+.btn.letter{border-color:#CFDDE6;background:#F6FAFC;color:var(--blue)}
+.btn.check{background:var(--green);border-color:var(--green);color:#fff}
+.btn.play{border-color:#D4CCBB}
+.btn.rec{border-color:#E4C3BB;background:#FFF9F7;color:#9B3A2C}
+.btn.rec.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.42;cursor:default}
+.statusline{
+  margin:9px 0 0;font-size:.88rem;font-weight:700;color:var(--ink-3);min-height:1.4em;
+}
+.statusline.live{color:var(--red)}
+.statusline.ok{color:var(--green)}
+.statusline.warn{color:var(--orange)}
+
+/* ---------- result ---------- */
+.result{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.result[hidden]{display:none}
+.scorebar{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.score{
+  flex:0 0 auto;width:76px;height:76px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--green-s);border:2px solid #CFE2D5;color:var(--green-d);
+}
+.score .n{font-size:1.6rem;font-weight:900;line-height:1}
+.score .u{font-size:.68rem;font-weight:800;color:var(--ink-3);margin-top:2px}
+.score.mid{background:var(--orange-s);border-color:#EFD3BB;color:#8A4E1C}
+.score.low{background:#F6F0E4;border-color:#E1D6BF;color:#7A6E59}
+.msg{margin:0;font-size:.99rem;font-weight:800;color:var(--ink);line-height:1.5}
+.best{margin:4px 0 0;font-size:.78rem;color:var(--ink-3);font-weight:700}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.w{font-size:1.02rem;font-weight:900;padding:3px 9px;border-radius:8px;border:1px solid transparent}
+.w.hit{background:var(--green-s);color:#1F5A3F;border-color:#C9DFD1}
+.w.near{background:var(--orange-s);color:#8A4E1C;border-color:#EFD3BB}
+.w.miss{background:#F3EEE3;color:#7C7160;border-color:#DED3BE}
+.heard{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.55}
+.heard b{color:var(--ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.74rem;color:var(--ink-3);font-weight:700;margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.legend .h{background:#8DC0A2}.legend .n{background:#E7B182}.legend .m{background:#CFC4AE}
+
+.tip{
+  margin:12px 0 0;padding:9px 11px;border-radius:11px;background:#FBF7EC;
+  border:1px solid #EDE3CE;font-size:.86rem;color:#6A6152;line-height:1.6;font-weight:600;
+}
+.tip b{color:#4E4638}
+
+/* ---------- tab 3 · warm-up ---------- */
+.warmtop{
+  display:flex;align-items:center;gap:12px;margin:14px 0 0;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.streaknum{font-size:2.4rem;font-weight:900;line-height:1;color:var(--green-d)}
+.streaknum small{font-size:.95rem;font-weight:900;margin-left:3px}
+.streaktxt{font-size:.94rem;font-weight:800;color:var(--ink-2);line-height:1.5}
+.streaktxt b{color:var(--green-d)}
+
+.timerbox{
+  margin:14px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;box-shadow:var(--shadow);text-align:center;
+}
+.clock{
+  font-size:2.8rem;font-weight:900;line-height:1.1;letter-spacing:.02em;
+  color:var(--green-d);font-variant-numeric:tabular-nums;
+}
+.clock.done{color:var(--orange)}
+.timernote{margin:2px 0 10px;font-size:.85rem;color:var(--ink-3);font-weight:800}
+.timerbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.warmlist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.witem{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px 13px;box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+}
+.witem.checked{background:#F4FAF6;border-color:#CFE2D5}
+.wcheck{
+  width:30px;height:30px;border-radius:9px;border:2px solid var(--line-2);
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:900;color:#fff;flex:0 0 auto;padding:0;
+}
+.witem.checked .wcheck{background:var(--green);border-color:var(--green)}
+.wbody{min-width:0}
+.wbig{font-size:1.24rem;font-weight:900;line-height:1.35;margin:0 0 2px;letter-spacing:.01em}
+.wsub{font-size:.85rem;color:var(--ink-2);font-weight:700;line-height:1.45;margin:0}
+.wplay{
+  flex:0 0 auto;min-width:52px;min-height:48px;border-radius:12px;
+  border:1.5px solid #CBDDD1;background:#F6FBF7;color:var(--green-d);
+  font-size:1.05rem;font-weight:900;
+}
+.donebar{
+  margin:16px 0 0;display:flex;flex-direction:column;gap:8px;
+}
+.progress{
+  font-size:.9rem;font-weight:800;color:var(--ink-2);text-align:center;
+}
+.finish{
+  min-height:58px;border-radius:16px;border:1.5px solid var(--green);
+  background:var(--green);color:#fff;font-size:1.04rem;font-weight:900;
+  box-shadow:0 6px 16px rgba(47,107,79,.22);
+}
+.finish:active{transform:scale(.985)}
+.finish.done{background:var(--green-s);color:var(--green-d);box-shadow:none}
+.warmmsg{
+  margin:10px 0 0;text-align:center;font-size:.92rem;font-weight:800;color:var(--green-d);line-height:1.55;
+}
+.warmmsg[hidden]{display:none}
+
+/* ---------- footer ---------- */
+footer{margin-top:28px;font-size:.84rem;color:var(--ink-3);line-height:1.7}
+footer h3{font-size:.84rem;margin:0 0 7px;color:var(--ink-2);letter-spacing:.03em}
+footer ul{margin:0;padding-left:1.05em}
+footer li{margin-bottom:6px}
+footer .sign{margin-top:16px;text-align:center;color:#9A9081;font-size:.78rem}
+
+@media (max-width:359px){
+  html{font-size:16px}
+  .big{font-size:2.05rem}
+  .big.long{font-size:1.46rem}
+  .btn{font-size:.9rem;min-height:52px}
+  .tab{font-size:.82rem}
+  .tab small{font-size:.64rem}
+  .clock{font-size:2.4rem}
+}
+@media (min-width:620px){
+  .wrap{padding:0 22px 68px}
+  .big{font-size:2.7rem}
+  .big.long{font-size:1.9rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .rows{grid-template-columns:1fr 1fr 1fr}
+  .btn.wide{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="topline">
+      <span class="badge">🎙️ 내 소리 듣고 체크</span>
+      <span class="badge plain">2026. 12. 6. 일요일</span>
+      <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
+    </div>
+    <h1>한국어 발음·낭독 체크
+      <span class="small">듣고 → 따라 말하고 → 녹음해서 듣고 → 인식 결과 확인<br>이중모음 7개 · 도서관 낱말 6개 · 아침 1분 워밍업</span>
+    </h1>
+  </header>
+
+  <section class="guide" aria-label="사용 순서">
+    <h2>이렇게 하세요</h2>
+    <ol class="steps">
+      <li><b class="n">1</b><span>🐢 <b style="background:none;color:inherit">천천히 듣기</b>로 입 모양을 익혀요</span></li>
+      <li><b class="n">2</b><span>입을 크게 벌려 따라 말해요</span></li>
+      <li><b class="n">3</b><span>🎤 <b style="background:none;color:inherit">녹음</b>하고 내 목소리를 들어요</span></li>
+      <li><b class="n">4</b><span>✅ <b style="background:none;color:inherit">자동 체크</b>로 인식 결과를 봐요</span></li>
+    </ol>
+    <button class="btn speak allplay" id="allPlay" type="button"><span class="ico">🎧</span><span id="allPlayLbl">일곱 단어 이어 듣기 (천천히)</span></button>
+  </section>
+
+  <p class="notice" id="notice" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="연습 고르기">
+    <button class="tab" id="tab-diph" role="tab" type="button" data-set="diph" aria-selected="true">
+      이중모음<small>와·왜·외·위·의·워·웨</small>
+    </button>
+    <button class="tab" id="tab-words" role="tab" type="button" data-set="words" aria-selected="false">
+      낱말·문장<small>출판기념회 · 도서관</small>
+    </button>
+    <button class="tab" id="tab-warm" role="tab" type="button" data-set="warm" aria-selected="false">
+      아침 워밍업<small>파·타·카·라 1분</small>
+    </button>
+  </div>
+
+  <div id="sets"></div>
+
+  <!-- 3번 탭 · 아침 1분 워밍업 -->
+  <section class="set" data-set="warm" id="warmSet" hidden>
+    <div class="warmtop">
+      <div class="streaknum" id="streakNum">0<small>일</small></div>
+      <div class="streaktxt" id="streakTxt">오늘 1분 연습하면 <b>1일</b>째 시작이에요.</div>
+    </div>
+
+    <div class="timerbox">
+      <div class="clock" id="clock">1:00</div>
+      <p class="timernote" id="timerNote">아침에 1분만, 소리 내어 입을 풀어요</p>
+      <div class="timerbtns">
+        <button class="btn" id="timerBtn" type="button"><span class="ico">⏱</span><span id="timerLbl">1분 시작</span></button>
+        <button class="btn" id="timerReset" type="button"><span class="ico">↺</span>처음으로</button>
+      </div>
+    </div>
+
+    <ol class="warmlist" id="warmList"></ol>
+
+    <div class="donebar">
+      <p class="progress" id="progress">0 / 6 완료</p>
+      <button class="finish" id="finishBtn" type="button">오늘 연습 완료로 기록하기</button>
+      <p class="warmmsg" id="warmMsg" hidden></p>
+    </div>
+  </section>
+
+  <footer>
+    <h3>잘 안 될 때</h3>
+    <ul>
+      <li><b>마이크 권한</b> — 처음에 “마이크를 허용하시겠습니까?” 창이 뜨면 <b>허용</b>을 눌러 주세요. 한 번 허용하면 다음부터는 묻지 않습니다.</li>
+      <li><b>자동 체크가 안 될 때</b> — 안드로이드 폰은 <b>크롬(Chrome) 앱</b>에서 이 페이지를 열면 인식이 됩니다. 카카오톡·네이버 같은 앱 안의 브라우저에서는 인식 기능이 막혀 있을 수 있어요. (녹음과 내 목소리 듣기는 그대로 됩니다.)</li>
+      <li><b>인터넷</b> — 자동 체크는 인터넷이 필요합니다. 소리 듣기와 녹음은 대부분 인터넷 없이도 됩니다.</li>
+      <li><b>점수는 참고용</b> — 기계가 듣고 받아쓴 결과라 조금 틀릴 수 있어요. ‘내 목소리’를 직접 들어 보는 것이 가장 정확합니다.</li>
+    </ul>
+    <p class="sign">매일 아침 · 한국어 발음과 낭독 연습</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- 연습 목록 ---------------- */
+
+  var SETS = [
+    {
+      id: "diph",
+      label: "이중모음",
+      note: "이중모음은 두 모음이 한 음절 안에서 미끄러지는 소리예요. 첫소리에서 입술 모양을 만들고, 한 호흡에 끝모음까지 밀어 줍니다.",
+      allLabel: "일곱 단어 이어 듣기 (천천히)",
+      items: [
+        {
+          tag: "ㅗ → ㅏ",
+          letter: "와", rom: "[wa]",
+          word: "와인",
+          mouth: "입술을 동그랗게 ‘오’에서 시작해 크게 ‘아’로 벌려요. ‘오’와 ‘아’ 사이에서 끊지 말고 한 호흡에 ‘와—’.",
+          chips: [["입술", "오 → 아"], ["한 호흡", "와—인"]],
+          tip: "‘오’로 입술을 오므린 채 시작해 ‘아’로 벌리며 <b>와—인</b>. 뒤의 ‘이’를 따로 발음하지 않아요.",
+          aliases: ["와인"]
+        },
+        {
+          tag: "ㅗ → ㅐ",
+          letter: "왜", rom: "[wae]",
+          word: "왜냐하면",
+          mouth: "‘오’에서 ‘애’로. ‘왜’는 짧고 또렷하게, 뒤의 ‘냐’에 힘을 주세요.",
+          chips: [["입술", "오 → 애"], ["세 박자", "왜 · 냐 · 하면"]],
+          tip: "‘왜’를 ‘웨’처럼 발음해도 괜찮아요. <b>왜—냐—하면</b>으로 세 박자, 마지막 ‘하면’은 가볍게 내려요.",
+          aliases: ["왜냐하면", "웨냐하면"]
+        },
+        {
+          tag: "ㅗ + ㅔ (한 소리)",
+          letter: "외", rom: "[oe]",
+          word: "외국인",
+          mouth: "입술은 ‘오’처럼 오므린 채, 혀는 ‘에’ 자리에. ‘오’와 ‘에’를 나누지 말고 한 소리로 ‘외’.",
+          chips: [["입술", "오므린 채"], ["혀", "‘에’ 자리"]],
+          tip: "‘외’는 입술을 오므린 ‘에’ 하나예요. <b>외—구—긴</b>처럼 ‘인’이 ‘긴’으로 가볍게 들려요. 요즘은 ‘웨국인’처럼 말해도 통해요.",
+          aliases: ["외국인", "웨국인"]
+        },
+        {
+          tag: "ㅜ → ㅣ",
+          letter: "위", rom: "[wi]",
+          word: "위로",
+          mouth: "입술을 오므려 ‘우’에서 ‘이’로. 첫소리에서 입술을 꼭 오므려 주세요.",
+          chips: [["입술", "우 → 이"], ["주의", "‘이로’가 되지 않게"]],
+          tip: "‘위로’를 ‘이로’로 흘리지 않도록 첫소리에 입술을 꼭. <b>위—로</b>, 뒤 ‘로’는 가볍게 내려요.",
+          aliases: ["위로"]
+        },
+        {
+          tag: "ㅡ → ㅣ",
+          letter: "의", rom: "[ui]",
+          word: "의자",
+          mouth: "‘으’에서 ‘이’로 미끄러져요. 다만 첫소리일 때는 ‘의’, 조사 ‘의’는 ‘에’, 자음 뒤에서는 ‘이’로 읽어요.",
+          chips: [["의자", "[의자]"], ["나의", "[나에]"], ["회의", "[회이]"]],
+          tip: "세 가지만 기억해요. <b>의자</b>는 [의자], <b>나의</b>는 [나에], <b>회의</b>는 [회이]. 셋 다 표준 발음이에요.",
+          aliases: ["의자", "으이자"]
+        },
+        {
+          tag: "ㅜ → ㅓ",
+          letter: "워", rom: "[wo]",
+          word: "원고",
+          mouth: "입술을 오므려 ‘우’에서 ‘어’로. ‘워’ 다음에 오는 ㄴ 받침을 살짝 받쳐 주세요.",
+          chips: [["입술", "우 → 어"], ["받침", "워—ㄴ"]],
+          tip: "<b>워—ㄴ—고</b>로 ㄴ을 살짝 받쳐 ‘원고’. ‘워고’처럼 ㄴ을 빼먹지 않아요.",
+          aliases: ["원고"]
+        },
+        {
+          tag: "ㅜ → ㅔ",
+          letter: "웨", rom: "[we]",
+          word: "웨딩",
+          mouth: "입술을 오므려 ‘우’에서 ‘에’로. ‘왜’와 거의 같은 소리예요.",
+          chips: [["입술", "우 → 에"], ["비슷한 소리", "왜 ≈ 웨"]],
+          tip: "<b>웨</b>에 힘을 주고 ‘딩’은 가볍게 내려요. ‘왜딩’이라고 해도 뜻은 그대로 통해요.",
+          aliases: ["웨딩", "왜딩"]
+        }
+      ]
+    },
+    {
+      id: "words",
+      label: "낱말·문장",
+      note: "학교에서 자주 쓰는 낱말이에요. 토막을 나눠 익힌 뒤 한 번에 이어 말해 보세요. ‘5기’는 ‘오기’로 읽습니다.",
+      allLabel: "여섯 개 이어 듣기 (천천히)",
+      items: [
+        {
+          tag: "행사 이름",
+          word: "출판기념회",
+          mouth: "‘출’을 세게 시작하고, ‘념’의 ㄴ 받침을 살짝 닫은 뒤 ‘회’는 입술을 오므려요.",
+          chips: [["토막", "출판 · 기념 · 회"], ["표준", "[출판기념회] · [출판기념훼]"]],
+          tip: "‘회’를 ‘훼’처럼 발음해도 표준이에요. <b>출—판—기—념—회</b>로 또박또박, 끝을 흘리지 않아요.",
+          aliases: ["출판기념회", "출판기념훼", "출판 기념회", "출판 기념 훼"]
+        },
+        {
+          tag: "우리 도서관",
+          word: "청서담도서관",
+          mouth: "‘청서담’까지 붙여 말하고, ‘도서관’에서 한 번 끊어 또박또박. ‘서’를 ‘써’로 세게 내지 않아요.",
+          chips: [["토막", "청서담 · 도서관"], ["주의", "‘써’가 아니라 ‘서’"]],
+          tip: "‘청서담’은 한 단어처럼 붙여, <b>청서담—도서관</b>. ‘담’의 ㅁ 받침을 꼭 닫아 주세요.",
+          aliases: ["청서담도서관", "청서담 도서관", "청서담 도서관"]
+        },
+        {
+          tag: "우리 학교",
+          word: "곤지암고등학교",
+          mouth: "‘곤지암’의 ㄴ·ㅁ 받침을 꼭 닫고, ‘고등학교’로 이어요. ‘고등학교’는 [고등학교] 그대로.",
+          chips: [["토막", "곤지암 · 고등학교"], ["받침", "ㄴ · ㅁ 꼭 닫기"]],
+          tip: "<b>곤—지—암—고—등—학—교</b>. ‘곤지아고등학교’처럼 ㄴ을 빼먹으면 다른 말로 들려요.",
+          aliases: ["곤지암고등학교", "곤지암 고등학교"]
+        },
+        {
+          tag: "수업 이름",
+          word: "AI 리터러시",
+          mouth: "‘AI’는 ‘에이아이’로 풀어서, ‘러’에 힘을 주고 ‘시’는 짧게. ‘씨’로 세게 내지 않아요.",
+          chips: [["AI", "에이아이"], ["토막", "리터 · 러 · 시"]],
+          tip: "말로 할 때는 <b>에이아이 리터러시</b>. ‘리터러씨’처럼 끝을 세게 내면 잘 안 들려요.",
+          aliases: ["에이아이 리터러시", "AI 리터러시", "에이 아이 리터러시", "에이아이리터러시", "에이아이 리터러씨"]
+        },
+        {
+          tag: "숫자 읽기",
+          word: "학생작가 5기",
+          mouth: "‘5기’는 ‘오기’로 읽어요. ‘다섯 기’가 아니에요.",
+          chips: [["5기", "오기"], ["토막", "학생작가 · 오기"]],
+          tip: "<b>학생작가 오기</b>. ‘오’를 짧게, ‘기’를 또렷하게. 숫자를 ‘다섯’으로 읽으면 알아듣기 어려워요.",
+          aliases: ["학생작가 5기", "학생작가 오기", "학생 작가 오기", "학생 작가 5기", "학생작가오기"],
+          alts: {"5기": ["5기", "오기"]}
+        },
+        {
+          tag: "오늘의 낭독 문장",
+          word: "곤지암고 청서담도서관 5기 출판기념회",
+          mouth: "네 토막으로 끊어 익힌 뒤, 한 번에 이어 말해요. 숨은 ‘도서관’ 앞에서 한 번 쉬어도 좋아요.",
+          chips: [["①", "곤지암고"], ["②", "청서담도서관"], ["③", "5기 = 오기"], ["④", "출판기념회"]],
+          tip: "<b>곤지암고 / 청서담도서관 / 오기 / 출판기념회</b>. 급하게 붙이지 말고 토막마다 또박또박, 마지막 ‘회’를 살려서 끝내요.",
+          aliases: [
+            "곤지암고 청서담도서관 5기 출판기념회",
+            "곤지암고 청서담도서관 오기 출판기념회",
+            "곤지암고등학교 청서담도서관 오기 출판기념회",
+            "곤지암고 청서담 도서관 오기 출판 기념회",
+            "곤지암고 청서담도서관 오기 출판기념훼"
+          ],
+          alts: {"5기": ["5기", "오기"]}
+        }
+      ]
+    }
+  ];
+
+  function $(sel, root){ return (root||document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+
+  /* ---------------- 카드 그리기 ---------------- */
+  function cardHTML(s, setId, i){
+    var chips = (s.chips || []).map(function(c){
+      return '<span class="chip"><b>'+c[0]+'</b>'+c[1]+'</span>';
+    }).join("");
+    var isLetter = !!s.letter;
+    var head = isLetter
+      ? '<div class="bigrow"><span class="big letter">'+s.letter+'</span><span class="rom">'+s.rom+'</span></div>'+
+        '<p class="ko-word">'+s.word+'</p>'
+      : '<div class="bigrow"><span class="big'+(s.word.length > 12 ? ' long' : '')+'">'+s.word+'</span></div>';
+    return ''+
+    '<li class="card" data-set="'+setId+'" data-i="'+i+'">'+
+      '<div class="card-head"><span class="num">'+(i+1)+'</span><span class="tag">'+s.tag+'</span></div>'+
+      head+
+      '<p class="mouth">'+s.mouth+'</p>'+
+      '<div class="chips">'+chips+'</div>'+
+      '<div class="rows">'+
+        '<button class="btn speak" type="button" data-act="slow"><span class="ico">🐢</span>천천히 듣기</button>'+
+        '<button class="btn speak" type="button" data-act="norm"><span class="ico">🔊</span>보통 듣기</button>'+
+        (isLetter ? '<button class="btn letter wide" type="button" data-act="letter"><span class="ico">🔤</span>‘'+s.letter+'’ 글자만 듣기</button>' : '')+
+        '<button class="btn rec" type="button" data-act="rec"><span class="ico">🎤</span><span class="lbl">녹음 시작</span></button>'+
+        '<button class="btn play" type="button" data-act="play" disabled><span class="ico">▶</span>내 목소리</button>'+
+        '<button class="btn check wide" type="button" data-act="check"><span class="ico">✅</span>자동 발음 체크</button>'+
+      '</div>'+
+      '<p class="statusline" role="status" aria-live="polite"></p>'+
+      '<div class="result" hidden>'+
+        '<div class="scorebar">'+
+          '<div class="score"><span class="n">0</span><span class="u">점</span></div>'+
+          '<div><p class="msg"></p><p class="best"></p></div>'+
+        '</div>'+
+        '<div class="words"></div>'+
+        '<p class="heard"></p>'+
+        '<div class="legend"><span><i class="h"></i>맞았어요</span><span><i class="n"></i>조금 아쉬워요</span><span><i class="m"></i>안 들렸어요</span></div>'+
+      '</div>'+
+      '<p class="tip">💡 '+s.tip+'</p>'+
+    '</li>';
+  }
+
+  var setsEl = document.getElementById("sets");
+  var noticeEl = document.getElementById("notice");
+  var SENT = {};      // "setId-0" -> item
+  var CARD = {};      // "setId-0" -> card element
+  var STATES = {};    // "setId-0" -> recording / recognition state
+
+  setsEl.innerHTML = SETS.map(function(set){
+    return '<section class="set" data-set="'+set.id+'">'+
+      '<p class="setnote">'+set.note+'</p>'+
+      '<ol class="cards">'+
+        set.items.map(function(s,i){ return cardHTML(s, set.id, i); }).join("")+
+      '</ol>'+
+    '</section>';
+  }).join("");
+
+  SETS.forEach(function(set){
+    set.items.forEach(function(s,i){
+      var key = set.id + "-" + i;
+      SENT[key] = s;
+      CARD[key] = $('.card[data-set="'+set.id+'"][data-i="'+i+'"]', setsEl);
+      STATES[key] = { recorder:null, stream:null, chunks:[], url:null, timer:null, started:0,
+                      recog:null, checking:false, audio:null, mime:"" };
+    });
+  });
+
+  /* ---------------- 소리 내어 읽기 (TTS · ko-KR) ---------------- */
+  var voices = [];
+  function loadVoices(){
+    if(!("speechSynthesis" in window)) return;
+    voices = window.speechSynthesis.getVoices() || [];
+  }
+  loadVoices();
+  if("speechSynthesis" in window){
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function pickVoice(){
+    var i, v;
+    var good = /google|yuna|유나|sora|natural|premium| 향|korean/i;
+    for(i=0;i<voices.length;i++){
+      v = voices[i];
+      if(/^ko[-_]KR/i.test(v.lang) && good.test(v.name)) return v;
+    }
+    for(i=0;i<voices.length;i++){ if(/^ko[-_]KR/i.test(voices[i].lang)) return voices[i]; }
+    for(i=0;i<voices.length;i++){ if(/^ko/i.test(voices[i].lang)) return voices[i]; }
+    return null;
+  }
+
+  function canSpeak(){ return ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window); }
+
+  function speak(text, rate, onend){
+    if(!canSpeak()){
+      noticeEl.hidden = false;
+      noticeEl.innerHTML = "이 브라우저에서는 소리가 나오지 않아요. 크롬(Chrome) 앱에서 열어 주세요.";
+      return;
+    }
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = rate;
+    u.pitch = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    if(onend) u.onend = onend;
+    window.speechSynthesis.speak(u);
+  }
+
+  function speakCard(key, rate){
+    stopAllRec();
+    stopAllCheck();
+    var s = SENT[key];
+    speak(s.word, rate);
+    say(key, (rate < 0.85 ? "🐢 천천히 읽어 드려요. 입 모양을 따라 해 보세요." : "🔊 보통 속도예요. 잘 들리나요?"), "ok");
+  }
+
+  function speakLetter(key){
+    stopAllRec();
+    stopAllCheck();
+    var s = SENT[key];
+    speak(s.letter, 0.62);
+    say(key, "‘"+s.letter+"’ 한 글자예요. 입 모양이 어떻게 움직이는지 보면서 들어 보세요.", "ok");
+  }
+
+  function currentSet(){
+    for(var i=0;i<SETS.length;i++){ if(SETS[i].id === activeSet) return SETS[i]; }
+    return SETS[0];
+  }
+
+  document.getElementById("allPlay").addEventListener("click", function(){
+    stopAllRec();
+    stopAllCheck();
+    if(!canSpeak()){
+      noticeEl.hidden = false;
+      noticeEl.innerHTML = "이 브라우저에서는 소리가 나오지 않아요. 크롬(Chrome) 앱에서 열어 주세요.";
+      return;
+    }
+    var set = currentSet();
+    if(!set) return;
+    var list = set.items;
+    var k = 0;
+    function next(){
+      if(k >= list.length) return;
+      var txt = list[k].word;
+      k++;
+      speak(txt, 0.7, function(){ setTimeout(next, 800); });
+    }
+    next();
+  });
+
+  /* ---------------- 상태 문구 ---------------- */
+  function say(key, text, kind){
+    var el = key ? $(".statusline", CARD[key]) : null;
+    if(!el) return;
+    el.textContent = text || "";
+    el.className = "statusline" + (kind ? " " + kind : "");
+  }
+
+  /* ---------------- 녹음 (MediaRecorder) ---------------- */
+  function recSupported(){
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  }
+
+  function pickMime(){
+    if(!window.MediaRecorder || !window.MediaRecorder.isTypeSupported) return "";
+    var list = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+    for(var i=0;i<list.length;i++){ if(MediaRecorder.isTypeSupported(list[i])) return list[i]; }
+    return "";
+  }
+
+  function stopAllRec(except){
+    Object.keys(STATES).forEach(function(k){
+      if(k === except) return;
+      var st = STATES[k];
+      if(st.recorder && st.recorder.state === "recording"){
+        try{ st.recorder.stop(); }catch(e){}
+      }
+      if(st.stream){
+        try{ st.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        st.stream = null;
+      }
+    });
+  }
+
+  async function toggleRec(key){
+    var st = STATES[key];
+    var card = CARD[key];
+
+    if(st.recorder && st.recorder.state === "recording"){
+      try{ st.recorder.stop(); }catch(e){}
+      if(st.stream){ try{ st.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} st.stream = null; }
+      return;
+    }
+
+    if(!recSupported()){
+      say(key, "이 브라우저에서는 녹음이 안 돼요. 크롬(Chrome) 앱에서 열어 주세요.", "warn");
+      return;
+    }
+
+    stopAllRec(key);
+    stopAllCheck();
+    if(canSpeak()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+
+    var btn = $('[data-act="rec"]', card);
+    var lbl = $(".lbl", btn);
+    say(key, "마이크를 준비하고 있어요…", "live");
+
+    try{
+      st.stream = await navigator.mediaDevices.getUserMedia({
+        audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }
+      });
+    }catch(err){
+      var name = (err && err.name) || "";
+      if(name === "NotAllowedError" || name === "SecurityError"){
+        say(key, "마이크가 막혀 있어요. 주소창 옆 자물쇠(또는 ⋮) → 마이크 → 허용으로 바꿔 주세요.", "warn");
+      }else if(name === "NotFoundError" || name === "DevicesNotFoundError"){
+        say(key, "마이크를 찾지 못했어요. 이어폰 마이크가 연결돼 있는지 확인해 주세요.", "warn");
+      }else{
+        say(key, "녹음을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.", "warn");
+      }
+      return;
+    }
+
+    var mime = pickMime();
+    st.mime = mime;
+    try{
+      st.recorder = mime ? new MediaRecorder(st.stream, {mimeType:mime}) : new MediaRecorder(st.stream);
+    }catch(e){
+      say(key, "이 브라우저에서는 녹음 기능을 쓸 수 없어요. 크롬 앱에서 열어 주세요.", "warn");
+      try{ st.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e2){}
+      st.stream = null;
+      return;
+    }
+
+    st.chunks = [];
+    st.recorder.ondataavailable = function(e){
+      if(e.data && e.data.size > 0) st.chunks.push(e.data);
+    };
+    st.recorder.onstop = function(){
+      clearInterval(st.timer);
+      st.timer = null;
+      btn.classList.remove("on");
+      lbl.textContent = "녹음 시작";
+      var blob = null;
+      try{ blob = new Blob(st.chunks, {type: mime || "audio/webm"}); }catch(e){}
+      if(st.url){ try{ URL.revokeObjectURL(st.url); }catch(e){} st.url = null; }
+      if(blob && blob.size > 1400){
+        st.url = URL.createObjectURL(blob);
+        var pb = $('[data-act="play"]', card);
+        pb.disabled = false;
+        var secs = Math.max(1, Math.round((Date.now() - st.started)/1000));
+        say(key, "▶ 내 목소리 버튼으로 방금 녹음(" + secs + "초)을 들어 보세요.", "ok");
+      }else if(st.chunks.length === 0){
+        say(key, "녹음된 소리가 없어요. 빨간 녹음 버튼을 누르고 말한 뒤 다시 눌러 주세요.", "warn");
+      }else{
+        say(key, "소리가 너무 짧았어요. 끝까지 말해 보세요.", "warn");
+      }
+      if(st.stream){
+        try{ st.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        st.stream = null;
+      }
+    };
+
+    st.started = Date.now();
+    try{
+      st.recorder.start();
+    }catch(e){
+      say(key, "녹음을 시작하지 못했어요. 다시 눌러 주세요.", "warn");
+      return;
+    }
+
+    btn.classList.add("on");
+    lbl.textContent = "녹음 중지";
+    say(key, "● 녹음 중 0초 · 소리 내어 말해 보세요 (12초까지)", "live");
+
+    st.timer = setInterval(function(){
+      var ms = Date.now() - st.started;
+      if(ms >= 12000){
+        try{ st.recorder.stop(); }catch(e){}
+        return;
+      }
+      say(key, "● 녹음 중 " + Math.floor(ms/1000) + "초 · 소리 내어 말해 보세요 (12초까지)", "live");
+    }, 250);
+  }
+
+  function playMine(key){
+    var st = STATES[key];
+    if(!st.url){
+      say(key, "아직 녹음이 없어요. 🎤 녹음 시작을 먼저 눌러 주세요.", "warn");
+      return;
+    }
+    if(canSpeak()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    stopAllRec();
+    try{
+      if(!st.audio){
+        st.audio = new Audio();
+        st.audio.preload = "auto";
+      }
+      st.audio.pause();
+      st.audio.src = st.url;
+      st.audio.currentTime = 0;
+      var p = st.audio.play();
+      say(key, "▶ 내 목소리를 듣고 있어요.", "ok");
+      if(p && p.catch) p.catch(function(){ say(key, "소리를 재생하지 못했어요. 버튼을 한 번 더 눌러 주세요.", "warn"); });
+    }catch(e){
+      say(key, "소리를 재생하지 못했어요.", "warn");
+    }
+  }
+
+  /* ---------------- 발음 확인 (SpeechRecognition · ko-KR) ---------------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+  function stopAllCheck(except){
+    Object.keys(STATES).forEach(function(k){
+      if(k === except) return;
+      var st = STATES[k];
+      if(st.recog){ try{ st.recog.abort(); }catch(e){} st.recog = null; st.checking = false; }
+    });
+  }
+
+  /* 글자 단위 비교: 한글은 한 글자가 한 음절이라 글자 비교가 곧 음절 비교 */
+  function normKo(str){
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[^0-9a-z\uac00-\ud7a3]/g, "");
+  }
+
+  function lev(a, b){
+    var m = a.length, n = b.length, i, j;
+    if(!m) return n;
+    if(!n) return m;
+    var prev = new Array(n+1), cur = new Array(n+1);
+    for(j=0;j<=n;j++) prev[j] = j;
+    for(i=1;i<=m;i++){
+      cur[0] = i;
+      for(j=1;j<=n;j++){
+        var cost = (a.charAt(i-1) === b.charAt(j-1)) ? 0 : 1;
+        cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+cost);
+      }
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[n];
+  }
+
+  function charSim(a, b){
+    if(!a || !b) return 0;
+    if(a === b) return 1;
+    return 1 - lev(a, b) / Math.max(a.length, b.length);
+  }
+
+  function bestWindowSim(word, heard){
+    var W = normKo(word);
+    if(!W) return 1;
+    if(!heard) return 0;
+    if(heard.indexOf(W) >= 0) return 1;
+    var best = 0;
+    var lo = Math.max(1, W.length - 2), hi = W.length + 2;
+    for(var len=lo; len<=hi; len++){
+      for(var i=0;i+len<=heard.length;i++){
+        var s = charSim(W, heard.substr(i, len));
+        if(s > best) best = s;
+        if(best >= 0.999) return 1;
+      }
+    }
+    return best;
+  }
+
+  function wordMarks(item, heard){
+    var display = item.word;
+    var words = display.split(/\s+/).filter(Boolean);
+    var alts = item.alts || {};
+    return words.map(function(w){
+      var cands = alts[w] || [w];
+      var best = 0;
+      cands.forEach(function(c){
+        var s = bestWindowSim(c, heard);
+        if(s > best) best = s;
+      });
+      return { word: w, score: best };
+    });
+  }
+
+  function analyze(item, transcript){
+    var heard = normKo(transcript);
+    var cands = [item.word].concat(item.aliases || []);
+    var bestSim = 0;
+    cands.forEach(function(c){
+      var T = normKo(c);
+      if(!T) return;
+      var s = charSim(T, heard);
+      /* 들은 말 안에 목표가 통째로 들어 있으면 만점으로 */
+      if(heard.indexOf(T) >= 0 && T.length >= 2) s = 1;
+      if(s > bestSim) bestSim = s;
+    });
+
+    var marks = wordMarks(item, heard);
+    var score = Math.round(bestSim * 100);
+    if(!heard) score = 0;
+    if(score < 0) score = 0;
+    if(score > 100) score = 100;
+
+    return { words: marks, score: score, heard: heard, raw: transcript || "", empty: !heard };
+  }
+
+  function scoreMsg(score, empty){
+    if(empty) return "소리가 잘 안 들렸어요. 마이크 가까이에서 한 번 더 말해 볼까요?";
+    if(score >= 92) return "아주 좋아요! 또박또박 잘 전달됐어요. 👏";
+    if(score >= 78) return "좋아요. 주황색 글자만 한 번 더 또박또박 말해 보세요.";
+    if(score >= 55) return "거의 왔어요. 🐢 천천히 듣기를 다시 듣고 주황색 글자를 따라 해 보세요.";
+    if(score >= 30) return "조금씩 나아지고 있어요. 먼저 🐢 천천히 듣기부터 다시 들어 볼까요?";
+    return "오늘은 소리만 익혀도 충분해요. 🐢 천천히 듣기를 세 번 듣고 다시 해 봐요.";
+  }
+
+  function todayStr(){
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m<10?"0":"") + m + "-" + (day<10?"0":"") + day;
+  }
+
+  function bestKey(key){ return "kpc_best:" + todayStr() + ":" + key; }
+  function getBest(key){
+    try{ var v = window.localStorage.getItem(bestKey(key)); return v ? parseInt(v, 10) : 0; }catch(e){ return 0; }
+  }
+  function setBest(key, v){
+    try{ window.localStorage.setItem(bestKey(key), String(v)); }catch(e){}
+  }
+
+  function renderResult(key, res){
+    var card = CARD[key];
+    var box = $(".result", card);
+    var scoreEl = $(".score", box);
+
+    box.hidden = false;
+    $(".n", scoreEl).textContent = String(res.score);
+    scoreEl.className = "score" + (res.score >= 78 ? "" : (res.score >= 50 ? " mid" : " low"));
+    $(".msg", box).textContent = scoreMsg(res.score, res.empty);
+
+    $(".words", box).innerHTML = res.words.map(function(w){
+      var cls = w.score >= 0.85 ? "hit" : (w.score >= 0.5 ? "near" : "miss");
+      return '<span class="w ' + cls + '">' + w.word + '</span>';
+    }).join("");
+
+    var heardEl = $(".heard", box);
+    if(res.empty){
+      heardEl.innerHTML = "<b>들은 말:</b> (아무것도 못 들었어요)";
+    }else{
+      heardEl.innerHTML = "<b>들은 말:</b> “" + res.raw.replace(/[<>]/g, "") + "”";
+    }
+
+    var prevBest = getBest(key);
+    var shownBest = Math.max(prevBest, res.score);
+    if(res.score > prevBest) setBest(key, res.score);
+    $(".best", box).textContent = shownBest > 0
+      ? "오늘 최고 " + shownBest + "점" + (res.score > prevBest && res.score > 0 ? " (방금 갱신!)" : "")
+      : "";
+  }
+
+  function guideNoSR(key){
+    var box = $(".result", CARD[key]);
+    box.hidden = false;
+    var scoreEl = $(".score", box);
+    scoreEl.className = "score low";
+    $(".n", scoreEl).textContent = "—";
+    $(".msg", box).textContent = "이 브라우저에서는 자동 체크를 쓸 수 없어요. 안드로이드 폰은 크롬(Chrome) 앱에서 열면 인식이 됩니다.";
+    $(".words", box).innerHTML = "";
+    $(".heard", box).innerHTML = "<b>그래도 괜찮아요.</b> 🎤 녹음하고 ▶ 내 목소리로 직접 들어 보세요.";
+    $(".best", box).textContent = "";
+    say(key, "녹음과 다시 듣기는 그대로 쓸 수 있어요.", "warn");
+  }
+
+  function startCheck(key){
+    var st = STATES[key];
+    if(st.checking) return;
+
+    if(!SR){
+      guideNoSR(key);
+      return;
+    }
+
+    stopAllRec();
+    stopAllCheck(key);
+    if(canSpeak()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+
+    var btn = $('[data-act="check"]', CARD[key]);
+    var recog;
+    try{ recog = new SR(); }
+    catch(e){ guideNoSR(key); return; }
+
+    st.recog = recog;
+    st.checking = true;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="ico">🎧</span>듣는 중…';
+    say(key, "🎧 듣고 있어요… 또박또박 말해 보세요.", "live");
+
+    var done = false;
+    recog.lang = "ko-KR";
+    recog.interimResults = false;
+    recog.continuous = false;
+    recog.maxAlternatives = 1;
+
+    function finish(){
+      if(done) return;
+      done = true;
+      st.checking = false;
+      st.recog = null;
+      btn.disabled = false;
+      btn.innerHTML = '<span class="ico">✅</span>자동 발음 체크';
+    }
+
+    recog.onresult = function(ev){
+      var txt = "";
+      try{ txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || ""; }catch(e){}
+      finish();
+      var res = analyze(SENT[key], txt);
+      renderResult(key, res);
+      say(key, res.empty ? "잘 안 들렸어요. 한 번 더 말해 볼까요?" : "확인했어요. 아래 결과를 봐 주세요.",
+          res.empty ? "warn" : "ok");
+    };
+
+    recog.onerror = function(ev){
+      var code = (ev && ev.error) || "";
+      finish();
+      if(code === "no-speech"){
+        say(key, "소리가 잘 안 들렸어요. 마이크 가까이에서 다시 말해 볼까요?", "warn");
+      }else if(code === "not-allowed" || code === "service-not-allowed"){
+        say(key, "마이크가 막혀 있어요. 주소창 옆 자물쇠(또는 ⋮) → 마이크 → 허용으로 바꿔 주세요.", "warn");
+      }else if(code === "network"){
+        say(key, "인터넷 연결을 확인해 주세요. 자동 체크는 인터넷이 필요해요.", "warn");
+      }else if(code === "audio-capture"){
+        say(key, "마이크를 찾지 못했어요. 이어폰 마이크 연결을 확인해 주세요.", "warn");
+      }else if(code !== "aborted"){
+        say(key, "체크를 마치지 못했어요. 한 번 더 눌러 주세요.", "warn");
+      }
+    };
+
+    recog.onend = function(){
+      if(!done){
+        finish();
+        say(key, "잘 안 들렸어요. 한 번 더 말해 볼까요?", "warn");
+      }
+    };
+
+    /* 마이크를 쓰던 녹음이 완전히 끝난 뒤 시작해야 안드로이드에서 audio-capture 오류가 나지 않음 */
+    setTimeout(function(){
+      if(done) return;
+      try{ recog.start(); }
+      catch(e){
+        finish();
+        say(key, "체크를 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.", "warn");
+      }
+    }, 300);
+  }
+
+  /* ---------------- 카드 버튼 연결 ---------------- */
+  Object.keys(CARD).forEach(function(key){
+    CARD[key].addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest("[data-act]") : null;
+      if(!btn) return;
+      var act = btn.getAttribute("data-act");
+      if(act === "slow") speakCard(key, 0.7);
+      else if(act === "norm") speakCard(key, 1.0);
+      else if(act === "letter") speakLetter(key);
+      else if(act === "rec") toggleRec(key);
+      else if(act === "play") playMine(key);
+      else if(act === "check") startCheck(key);
+    });
+  });
+
+  /* ---------------- 탭 ---------------- */
+  var activeSet = "diph";
+  var allPlayLbl = document.getElementById("allPlayLbl");
+
+  function setTab(id){
+    activeSet = id;
+    $all(".set", document).forEach(function(sec){
+      if(sec.id === "warmSet") return;
+      sec.hidden = sec.getAttribute("data-set") !== id;
+    });
+    document.getElementById("warmSet").hidden = (id !== "warm");
+    $all(".tab").forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-set") === id ? "true" : "false");
+    });
+    var set = currentSet();
+    if(set) allPlayLbl.textContent = set.allLabel;
+    var allBtn = document.getElementById("allPlay");
+    allBtn.style.display = (id === "warm") ? "none" : "";
+    try{ window.localStorage.setItem("kpc_tab", id); }catch(e){}
+  }
+
+  $all(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      if(t.getAttribute("data-set") === activeSet) return;
+      stopAllRec();
+      stopAllCheck();
+      if(canSpeak()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+      setTab(t.getAttribute("data-set"));
+    });
+  });
+
+  /* ---------------- 3번 탭 · 아침 1분 워밍업 ---------------- */
+  var WARM = [
+    { id:"pa", big:"파 · 파 · 파 · 파 · 파", sub:"입술을 터뜨리듯 5번 · 두 입술을 꼭 붙였다 떼기", tts:"파. 파. 파. 파. 파." },
+    { id:"ta", big:"타 · 타 · 타 · 타 · 타", sub:"혀끝을 윗잇몸에 대고 5번 · ‘ㄹ’ 새지 않게", tts:"타. 타. 타. 타. 타." },
+    { id:"ka", big:"카 · 카 · 카 · 카 · 카", sub:"목 뒤에서 터뜨리듯 5번 · 목을 열어서", tts:"카. 카. 카. 카. 카." },
+    { id:"ra", big:"라 · 라 · 라 · 라 · 라", sub:"혀끝을 가볍게 굴려 5번 · ‘나’가 되지 않게", tts:"라. 라. 라. 라. 라." },
+    { id:"aeiou", big:"아 — 에 — 이 — 오 — 우", sub:"입을 크게 벌려 천천히 · 한 번에 하나씩 또렷하게", tts:"아. 에. 이. 오. 우." },
+    { id:"read", big:"곤지암고 청서담도서관 5기 출판기념회", sub:"한 글자씩 또박또박 · 마지막 ‘회’까지 살려서", tts:"곤지암고. 청서담도서관. 오기. 출판기념회." }
+  ];
+
+  var warmList = document.getElementById("warmList");
+  warmList.innerHTML = WARM.map(function(w, i){
+    return '<li class="witem" data-wid="'+w.id+'">'+
+      '<button class="wcheck" type="button" data-wact="check" aria-label="'+w.big+' 연습 완료 표시">✓</button>'+
+      '<div class="wbody"><p class="wbig">'+w.big+'</p><p class="wsub">'+w.sub+'</p></div>'+
+      '<button class="wplay" type="button" data-wact="listen" aria-label="'+w.big+' 듣기">🔊</button>'+
+    '</li>';
+  }).join("");
+
+  function warmCheckKey(){ return "kpc_warm_check:" + todayStr(); }
+  function loadWarmCheck(){
+    try{ return JSON.parse(window.localStorage.getItem(warmCheckKey()) || "{}") || {}; }catch(e){ return {}; }
+  }
+  function saveWarmCheck(obj){
+    try{ window.localStorage.setItem(warmCheckKey(), JSON.stringify(obj)); }catch(e){}
+  }
+  var warmChecked = loadWarmCheck();
+
+  function paintWarm(){
+    var n = 0;
+    WARM.forEach(function(w){
+      var li = $('.witem[data-wid="'+w.id+'"]', warmList);
+      var on = !!warmChecked[w.id];
+      li.classList.toggle("checked", on);
+      li.querySelector(".wcheck").setAttribute("aria-pressed", on ? "true" : "false");
+      if(on) n++;
+    });
+    document.getElementById("progress").textContent = n + " / " + WARM.length + " 완료";
+    return n;
+  }
+
+  warmList.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-wact]") : null;
+    if(!btn) return;
+    var li = btn.closest(".witem");
+    var wid = li.getAttribute("data-wid");
+    var act = btn.getAttribute("data-wact");
+    if(act === "check"){
+      warmChecked[wid] = !warmChecked[wid];
+      saveWarmCheck(warmChecked);
+      paintWarm();
+    }else if(act === "listen"){
+      var item = null;
+      for(var i=0;i<WARM.length;i++){ if(WARM[i].id === wid) item = WARM[i]; }
+      if(item) speak(item.tts, 0.62);
+    }
+  });
+
+  /* --- 연속 연습 일수 (localStorage) --- */
+  function loadLog(){
+    try{
+      var v = JSON.parse(window.localStorage.getItem("kpc_warm_log") || "[]");
+      return Array.isArray(v) ? v : [];
+    }catch(e){ return []; }
+  }
+  function saveLog(arr){
+    try{ window.localStorage.setItem("kpc_warm_log", JSON.stringify(arr)); }catch(e){}
+  }
+  function addDays(str, delta){
+    var p = str.split("-");
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + delta);
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m<10?"0":"") + m + "-" + (day<10?"0":"") + day;
+  }
+  function streakInfo(){
+    var log = loadLog();
+    var set = {};
+    log.forEach(function(d){ set[d] = true; });
+    var today = todayStr();
+    var doneToday = !!set[today];
+    var cursor = doneToday ? today : addDays(today, -1);
+    var n = 0;
+    while(set[cursor]){
+      n++;
+      cursor = addDays(cursor, -1);
+    }
+    return { days: n, doneToday: doneToday, next: n + 1 };
+  }
+
+  function paintStreak(){
+    var info = streakInfo();
+    document.getElementById("streakNum").innerHTML = info.days + "<small>일</small>";
+    var txt;
+    if(info.doneToday){
+      txt = "오늘까지 <b>" + info.days + "일</b> 연속이에요. 내일도 이어 가요!";
+    }else if(info.days > 0){
+      txt = "어제까지 <b>" + info.days + "일</b>. 오늘 하면 <b>" + info.next + "일</b>째예요.";
+    }else{
+      txt = "오늘 1분 연습하면 <b>1일</b>째 시작이에요.";
+    }
+    document.getElementById("streakTxt").innerHTML = txt;
+
+    var btn = document.getElementById("finishBtn");
+    if(info.doneToday){
+      btn.textContent = "오늘 기록 완료 ✓";
+      btn.classList.add("done");
+    }else{
+      btn.textContent = "오늘 연습 완료로 기록하기";
+      btn.classList.remove("done");
+    }
+  }
+
+  document.getElementById("finishBtn").addEventListener("click", function(){
+    var info = streakInfo();
+    var msg = document.getElementById("warmMsg");
+    if(info.doneToday){
+      msg.hidden = false;
+      msg.textContent = "오늘은 이미 기록했어요. 한 번 더 연습해도 좋아요.";
+      return;
+    }
+    var log = loadLog();
+    log.push(todayStr());
+    saveLog(log);
+    paintStreak();
+    var after = streakInfo();
+    msg.hidden = false;
+    msg.textContent = "기록했어요. " + after.days + "일 연속! 내일 아침에도 1분만 해 봐요.";
+  });
+
+  /* --- 1분 타이머 --- */
+  var TOTAL = 60;
+  var left = TOTAL;
+  var timerId = null;
+  var clockEl = document.getElementById("clock");
+  var timerLbl = document.getElementById("timerLbl");
+  var timerNote = document.getElementById("timerNote");
+  var timerBtn = document.getElementById("timerBtn");
+
+  function paintClock(){
+    var m = Math.floor(left / 60), s = left % 60;
+    clockEl.textContent = m + ":" + (s<10?"0":"") + s;
+    clockEl.className = "clock" + (left === 0 ? " done" : "");
+  }
+  function stopTimer(){
+    if(timerId){ clearInterval(timerId); timerId = null; }
+    timerLbl.textContent = left === TOTAL ? "1분 시작" : "이어서";
+  }
+  timerBtn.addEventListener("click", function(){
+    if(timerId){
+      stopTimer();
+      timerNote.textContent = "잠시 멈췄어요. 이어서 눌러 주세요";
+      return;
+    }
+    if(left === 0){ left = TOTAL; paintClock(); }
+    timerLbl.textContent = "멈춤";
+    timerNote.textContent = "입을 크게 벌리고, 소리 내어";
+    timerId = setInterval(function(){
+      left--;
+      if(left <= 0){
+        left = 0;
+        paintClock();
+        clearInterval(timerId);
+        timerId = null;
+        timerLbl.textContent = "한 번 더";
+        timerNote.textContent = "1분 끝! 입이 풀렸어요. 오늘 연습 완료로 기록해 두세요.";
+        return;
+      }
+      paintClock();
+    }, 1000);
+    paintClock();
+  });
+  document.getElementById("timerReset").addEventListener("click", function(){
+    stopTimer();
+    left = TOTAL;
+    paintClock();
+    timerLbl.textContent = "1분 시작";
+    timerNote.textContent = "아침에 1분만, 소리 내어 입을 풀어요";
+  });
+  paintClock();
+  paintWarm();
+  paintStreak();
+
+  /* ---------------- 첫 탭 정하기 ---------------- */
+  var savedTab = "diph";
+  try{ savedTab = window.localStorage.getItem("kpc_tab") || "diph"; }catch(e){}
+  if(["diph","words","warm"].indexOf(savedTab) < 0) savedTab = "diph";
+  setTab(savedTab);
+
+  /* ---------------- 첫 안내 ---------------- */
+  (function(){
+    var msgs = [];
+    if(!SR){
+      msgs.push("지금 브라우저에서는 <b>자동 체크</b>가 안 됩니다. 안드로이드 폰은 <b>크롬(Chrome) 앱</b>에서 열어 주세요. (녹음·다시 듣기는 그대로 됩니다.)");
+    }
+    if(!recSupported()){
+      msgs.push("<b>녹음</b>이 안 되는 브라우저예요. 크롬 앱에서 열어 주세요.");
+    }
+    if(msgs.length){
+      noticeEl.hidden = false;
+      noticeEl.innerHTML = msgs.join("<br>");
+    }
+  })();
+
+  /* ---------------- 글씨 크게 ---------------- */
+  var bigBtn = document.getElementById("bigBtn");
+  var big = false;
+  try{ big = window.localStorage.getItem("kpc_big") === "1"; }catch(e){}
+  function applyBig(){
+    document.documentElement.classList.toggle("big", big);
+    bigBtn.textContent = big ? "가- 보통 크기" : "가+ 크게 보기";
+  }
+  applyBig();
+  bigBtn.addEventListener("click", function(){
+    big = !big;
+    try{ window.localStorage.setItem("kpc_big", big ? "1" : "0"); }catch(e){}
+    applyBig();
+  });
+
+  /* ---------------- 화면을 떠날 때 정리 ---------------- */
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){
+      stopAllRec();
+      stopAllCheck();
+      stopTimer();
+      if(canSpeak()){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    }
+  });
+
+  /* 테스트용 (앱 동작에는 영향 없음) */
+  window.__kpc = {
+    analyze: analyze, normKo: normKo, SETS: SETS, WARM: WARM,
+    setTab: setTab, streakInfo: streakInfo, addDays: addDays, todayStr: todayStr
+  };
+})();
+</script>
+</body>
+</html>
