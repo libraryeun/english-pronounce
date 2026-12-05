@@ -481,7 +481,8 @@ footer .sign{margin-top:16px;text-align:center;color:#9A9081;font-size:.78rem}
           mouth: "‘AI’는 ‘에이아이’로 풀어서, ‘러’에 힘을 주고 ‘시’는 짧게. ‘씨’로 세게 내지 않아요.",
           chips: [["AI", "에이아이"], ["토막", "리터 · 러 · 시"]],
           tip: "말로 할 때는 <b>에이아이 리터러시</b>. ‘리터러씨’처럼 끝을 세게 내면 잘 안 들려요.",
-          aliases: ["에이아이 리터러시", "AI 리터러시", "에이 아이 리터러시", "에이아이리터러시", "에이아이 리터러씨"]
+          aliases: ["에이아이 리터러시", "AI 리터러시", "에이 아이 리터러시", "에이아이리터러시", "에이아이 리터러씨"],
+          alts: {"AI": ["AI", "에이아이", "에이 아이"]}
         },
         {
           tag: "숫자 읽기",
@@ -907,6 +908,10 @@ footer .sign{margin-top:16px;text-align:center;color:#9A9081;font-size:.78rem}
     });
 
     var marks = wordMarks(item, heard);
+    /* 전체가 잘 맞았으면 낱말 표시도 맞은 것으로 (별칭으로 맞은 경우 표시가 어긋나지 않게) */
+    if(bestSim >= 0.92){
+      marks.forEach(function(m){ if(m.score < 0.85) m.score = 0.9; });
+    }
     var score = Math.round(bestSim * 100);
     if(!heard) score = 0;
     if(score < 0) score = 0;
