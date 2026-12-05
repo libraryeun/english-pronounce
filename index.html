@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF7EE">
-<title>왕초보 영어 발음 체크 · 12월 4일 (3문장 + 내 아침 이야기)</title>
-<meta name="description" content="오늘의 왕초보 영어 3문장(맑은 금요일 · 주말 인사)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
+<title>왕초보 영어 발음 체크 · 12월 6일 (3문장 + 내 아침 이야기)</title>
+<meta name="description" content="오늘의 왕초보 영어 3문장(주일 아침 휴식 · 쉬운 경제 뉴스 한 줄)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
 <style>
 /* ==========================================================
    왕초보 영어 발음 체크 학습기 · 단일 HTML
@@ -233,8 +233,8 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <header>
     <div class="topline">
-      <span class="badge">🔥 16일 연속</span>
-      <span class="badge plain">2026. 12. 5. 토요일</span>
+      <span class="badge">🔥 17일 연속</span>
+      <span class="badge plain">2026. 12. 6. 일요일</span>
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
@@ -257,7 +257,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>집에서 포근한 토요일 보내기</small>
+      오늘의 3문장<small>주일 아침 휴식 · 쉬운 경제 뉴스</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 1일 아침 4문장</small>
@@ -286,41 +286,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-05";
+  var TODAY = "2026-12-06";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 집에서 포근한 토요일 보내기 · 2026년 12월 5일 (16일 연속)",
+      note: "오늘의 3문장 · 주일 아침 휴식 · 쉬운 경제 뉴스 한 줄 · 2026년 12월 6일 (17일 연속)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "I am at home.",
-          ipa: "/aɪ æm æt hoʊm/",
-          ko: '<b>아이</b> 앰 앳 <b>홈</b> ↘',
-          mean: "나는 집에 있어요.",
-          tag: "토요일 집 ①",
-          chips: [["I am","나는 ~이다"],["at home","집에"]],
-          tip: "<b>I am</b>은 ‘아이 앰’으로 부드럽게 이어 읽고, 마지막 <b>home</b>(<b>홈</b>)에 힘을 주고 내려요."
+          en: "Have a peaceful Sunday.",
+          ipa: "/hæv ə ˈpiːsfəl ˈsʌndeɪ/",
+          ko: '<b>해</b>브 어 <b>피</b>스펄 <b>선</b>데이 ↘',
+          mean: "평안한 주일 보내세요.",
+          tag: "주일 아침 인사 ①",
+          chips: [["Have","보내세요"],["a peaceful","평화로운"],["Sunday","일요일을"]],
+          tip: "<b>Have a</b>는 ‘해버’처럼 붙여 읽고, <b>peaceful</b>은 ‘<b>피</b>스펄’로 가볍게, 마지막 <b>Sunday</b>(<b>선</b>데이)에 힘을 주고 내려요."
         },
         {
-          en: "Let's take a rest.",
-          ipa: "/lɛts teɪk ə rɛst/",
-          ko: '<b>렛츠</b> <b>테잌</b> 어 <b>레스트</b> ↘',
-          mean: "좀 쉬어요.",
-          tag: "휴식 ②",
-          chips: [["Let's","~하자"],["take a rest","쉬다"]],
-          tip: "<b>take a</b>는 ‘테이커’처럼 자연스럽게 이어지고, <b>rest</b>(<b>레</b>스트)에 강세를 줘요."
+          en: "I am reading a book.",
+          ipa: "/aɪ æm ˈriːdɪŋ ə bʊk/",
+          ko: '아이 앰 <b>리</b>딩 어 <b>북</b> ↘',
+          mean: "지금 책 한 권 읽고 있어요.",
+          tag: "일요일 오전 ②",
+          chips: [["I am reading","나는 읽고 있어요"],["a book","책 한 권을"]],
+          tip: "<b>reading</b>은 ‘<b>리</b>딩’으로 앞을 짚고 ‘딩’은 가볍게, <b>a book</b>은 ‘어 북’으로 붙여 읽어요."
         },
         {
-          en: "Have a cozy weekend.",
-          ipa: "/hæv ə ˈkoʊzi ˈwikˌɛnd/",
-          ko: '<b>해브</b> 어 <b>코</b>우지 <b>위</b>켄드 ↘',
-          mean: "포근한 주말 보내세요.",
-          tag: "주말 인사 ③",
-          chips: [["Have","보내세요"],["a cozy","포근한"],["weekend","주말"]],
-          tip: "<b>cozy</b>는 ‘<b>코</b>우지’로 앞을 강조하고, <b>weekend</b>는 ‘<b>위</b>켄드’로 길게 읽어 주세요."
+          en: "Prices are rising slowly.",
+          ipa: "/ˈpraɪsɪz ɑːr ˈraɪzɪŋ ˈsloʊli/",
+          ko: '<b>프라이</b>시즈 아르 <b>라이</b>징 <b>슬로우</b>리 ↘',
+          mean: "물가가 천천히 오르고 있어요.",
+          tag: "📰 쉬운 경제 뉴스 ③",
+          chips: [["Prices","물가가"],["are rising","오르고 있어요"],["slowly","천천히"]],
+          tip: "<b>Prices</b>는 ‘<b>프라이</b>시즈’로 끝을 ‘즈’로 살짝, <b>are</b>는 약하게 ‘아르’, <b>slowly</b>는 ‘<b>슬로우</b>리’로 길게 당겨요."
         }
       ]
     },
