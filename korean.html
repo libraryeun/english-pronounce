@@ -97,7 +97,8 @@ h1 .small{display:block;font-size:.86rem;font-weight:700;color:var(--ink-2);lett
   position:sticky;top:0;z-index:20;
   display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;
   padding:8px 0 9px;margin:6px 0 0;
-  background:linear-gradient(180deg,#F7F1E4 0%, #F7F1E4 74%, rgba(247,241,228,.88) 100%);
+  background:#F7F1E4;
+  box-shadow:0 8px 12px -10px rgba(74,60,38,.45);
 }
 .tab{
   min-height:64px;padding:8px 4px;border-radius:14px;border:1.5px solid var(--line-2);
@@ -1347,7 +1348,8 @@ footer .sign{margin-top:16px;text-align:center;color:#9A9081;font-size:.78rem}
   /* 테스트용 (앱 동작에는 영향 없음) */
   window.__kpc = {
     analyze: analyze, normKo: normKo, SETS: SETS, WARM: WARM,
-    setTab: setTab, streakInfo: streakInfo, addDays: addDays, todayStr: todayStr
+    setTab: setTab, streakInfo: streakInfo, addDays: addDays, todayStr: todayStr,
+    renderResult: renderResult, say: say
   };
 })();
 </script>
