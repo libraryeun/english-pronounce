@@ -257,7 +257,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>주일 아침 휴식 · 쉬운 경제 뉴스</small>
+      오늘의 3문장<small>비 오는 월요일 · 쉬운 경제 뉴스</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 1일 아침 4문장</small>
@@ -286,41 +286,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-06";
+  var TODAY = "2026-12-07";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 주일 아침 휴식 · 쉬운 경제 뉴스 한 줄 · 2026년 12월 6일 (17일 연속)",
+      note: "오늘의 3문장 · 비 오는 월요일 · 쉬운 경제 뉴스 한 줄 · 2026년 12월 7일 (18일 연속)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "Have a peaceful Sunday.",
-          ipa: "/hæv ə ˈpiːsfəl ˈsʌndeɪ/",
-          ko: '<b>해</b>브 어 <b>피</b>스펄 <b>선</b>데이 ↘',
-          mean: "평안한 주일 보내세요.",
-          tag: "주일 아침 인사 ①",
-          chips: [["Have","보내세요"],["a peaceful","평화로운"],["Sunday","일요일을"]],
-          tip: "<b>Have a</b>는 ‘해버’처럼 붙여 읽고, <b>peaceful</b>은 ‘<b>피</b>스펄’로 가볍게, 마지막 <b>Sunday</b>(<b>선</b>데이)에 힘을 주고 내려요."
+          en: "Bring your umbrella today.",
+          ipa: "/brɪŋ jʊr ʌmˈbrelə təˈdeɪ/",
+          ko: '<b>브링</b> 유어 엄<b>브렐</b>러 터<b>데이</b> ↘',
+          mean: "오늘 우산 꼭 챙기세요.",
+          tag: "비 오는 아침 ①",
+          chips: [["Bring","챙기세요"],["your umbrella","당신의 우산을"],["today","오늘"]],
+          tip: "<b>umbrella</b>는 앞이 아니라 가운데 ‘<b>브렐</b>’에 강세를 두고, <b>today</b>는 ‘터<b>데이</b>’로 내려 읽어요."
         },
         {
-          en: "I am reading a book.",
-          ipa: "/aɪ æm ˈriːdɪŋ ə bʊk/",
-          ko: '아이 앰 <b>리</b>딩 어 <b>북</b> ↘',
-          mean: "지금 책 한 권 읽고 있어요.",
-          tag: "일요일 오전 ②",
-          chips: [["I am reading","나는 읽고 있어요"],["a book","책 한 권을"]],
-          tip: "<b>reading</b>은 ‘<b>리</b>딩’으로 앞을 짚고 ‘딩’은 가볍게, <b>a book</b>은 ‘어 북’으로 붙여 읽어요."
+          en: "Have a great week.",
+          ipa: "/hæv ə ɡreɪt wiːk/",
+          ko: '<b>해브</b> 어 <b>그레</b>잇 <b>위크</b> ↘',
+          mean: "멋진 한 주 보내세요.",
+          tag: "월요일 인사 ②",
+          chips: [["Have","보내세요"],["a great","멋진"],["week","한 주를"]],
+          tip: "<b>Have a</b>를 ‘해버’처럼 이어 읽고, <b>great week</b>를 ‘<b>그레</b>잇 <b>위크</b>’로 힘 있게 마무리해요."
         },
         {
-          en: "Prices are rising slowly.",
-          ipa: "/ˈpraɪsɪz ɑːr ˈraɪzɪŋ ˈsloʊli/",
-          ko: '<b>프라이</b>시즈 아르 <b>라이</b>징 <b>슬로우</b>리 ↘',
-          mean: "물가가 천천히 오르고 있어요.",
+          en: "Interest rates may stay high.",
+          ipa: "/ˈɪntrəst reɪts meɪ steɪ haɪ/",
+          ko: '<b>인</b>트러스트 <b>레이</b>츠 메이 <b>스테</b>이 <b>하이</b> ↘',
+          mean: "금리가 높은 수준을 유지할 수 있어요.",
           tag: "📰 쉬운 경제 뉴스 ③",
-          chips: [["Prices","물가가"],["are rising","오르고 있어요"],["slowly","천천히"]],
-          tip: "<b>Prices</b>는 ‘<b>프라이</b>시즈’로 끝을 ‘즈’로 살짝, <b>are</b>는 약하게 ‘아르’, <b>slowly</b>는 ‘<b>슬로우</b>리’로 길게 당겨요."
+          chips: [["Interest rates","금리가"],["may stay","머물 수 있어요"],["high","높게"]],
+          tip: "<b>Interest</b>는 ‘<b>인</b>트러스트’ 3음절로 가볍게, <b>rates</b>는 ‘<b>레이</b>츠’, 마지막 <b>high</b>를 또렷하게 내립니다."
         }
       ]
     },
