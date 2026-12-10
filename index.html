@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF7EE">
 <title>왕초보 영어 발음 체크 · 12월 11일 (3문장 + 내 아침 이야기)</title>
-<meta name="description" content="오늘의 왕초보 영어 3문장(금요일 · 나의 오늘 아침 이야기)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
+<meta name="description" content="오늘의 왕초보 영어 3문장(금요일 · 나의 오늘 아침 이야기)과 내 아침 이야기 7문장(12월 11일 3문장 + 12월 1일 4문장)을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
 <style>
 /* ==========================================================
    왕초보 영어 발음 체크 학습기 · 단일 HTML
@@ -113,6 +113,16 @@ h1 .small{display:block;font-size:.86rem;font-weight:700;color:var(--ink-2);lett
   margin:14px 2px 0;font-size:.84rem;color:var(--ink-3);font-weight:800;line-height:1.5;
 }
 .cards{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.cards > li.sechead{
+  list-style:none;margin:4px 2px -4px;padding:0;
+  display:flex;align-items:center;gap:9px;
+  font-size:.96rem;font-weight:900;color:var(--green-d);letter-spacing:-.01em;
+}
+.cards > li.sechead .dot{
+  flex:0 0 9px;height:9px;border-radius:50%;background:var(--green);
+}
+.cards > li.sechead span.txt{flex:0 1 auto}
+.cards > li.sechead .rule{flex:1 1 auto;height:1px;background:var(--line-2);min-width:14px}
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   padding:16px 15px 14px;box-shadow:var(--shadow);
@@ -238,7 +248,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
-      <span class="small">듣고 → 따라 말하고 → 녹음해서 듣고 → 점수 확인<br>오늘의 3문장 &nbsp;+&nbsp; 내 아침 이야기 4문장</span>
+      <span class="small">듣고 → 따라 말하고 → 녹음해서 듣고 → 점수 확인<br>오늘의 3문장 &nbsp;+&nbsp; 내 아침 이야기 7문장 (12월 11일 · 12월 1일)</span>
     </h1>
   </header>
 
@@ -260,7 +270,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
       오늘의 3문장<small>금요일 · 나의 오늘 아침 이야기</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
-      내 아침 이야기<small>12월 1일 아침 4문장</small>
+      내 아침 이야기<small>12월 11일 · 12월 1일 7문장</small>
     </button>
     <button class="tab" id="tab-evergreen" role="tab" type="button" data-set="evergreen" aria-selected="false">
       🎵 팝송 Evergreen<small>수잔 잭스 (아들과 딸 OST)</small>
@@ -327,10 +337,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
     {
       id: "morning",
       label: "내 아침 이야기",
-      note: "12월 1일 아침에 실제로 있었던 일을 영어로 옮긴 연습 · 버스 114 기다리던 일, 달걀 2개, 서운했던 마음 (언제든 다시 연습해 보세요)",
-      allLabel: "네 문장 이어 듣기 (천천히)",
+      note: "12월 11일(오늘)과 12월 1일, 두 번의 아침 이야기를 영어로 옮긴 연습이에요 · 오늘 3문장 + 12월 1일 4문장 (언제든 다시 연습해 보세요)",
+      allLabel: "일곱 문장 이어 듣기 (천천히)",
       sentences: [
         {
+          sec: "12월 11일 (금) · 오늘 아침",
+          en: "I woke up at three.",
+          ipa: "/aɪ woʊk ʌp æt θriː/",
+          ko: '아이 <b>우옥</b> 업 ↗ 앳 <b>쓰</b>리 ↘',
+          mean: "새벽 3시에 깼어요.",
+          tag: "오늘 아침 ①",
+          chips: [["I","나는"],["woke up","일어났다"],["at three","세 시에"]],
+          tip: "<b>woke up</b>은 ‘우옥업’처럼 붙여 읽어요. <b>three</b>의 th는 혀끝을 이 사이에 살짝 내밀어 ‘쓰’로 내고, 끝에 힘을 빼며 내려 주세요."
+        },
+        {
+          sec: "12월 11일 (금) · 오늘 아침",
+          en: "I made breakfast and cut apples.",
+          ipa: "/aɪ meɪd ˈbrekfəst ænd kʌt ˈæpəlz/",
+          ko: '아이 <b>메이드</b> <b>브렉</b>퍼스트 ↗ 앤드 <b>컷</b> <b>애</b>플즈 ↘',
+          mean: "아침밥을 차리고 사과를 깎았어요.",
+          tag: "오늘 아침 ②",
+          chips: [["I","나는"],["made","만들었다"],["breakfast","아침밥"],["and","그리고"],["cut","깎았다"],["apples","사과"]],
+          tip: "<b>made</b>의 끝 d는 가볍게 닿기만 하고, <b>breakfast</b>는 앞 ‘<b>브렉</b>’에 힘을 주세요. <b>cut apples</b>는 ‘커태플즈’처럼 이어 읽어요."
+        },
+        {
+          sec: "12월 11일 (금) · 오늘 아침",
+          en: "I have to hurry now.",
+          ipa: "/aɪ hæv tuː ˈhɜːri naʊ/",
+          ko: '아이 <b>해브</b> 투 <b>허</b>리 <b>나</b>우 ↘',
+          mean: "지금 빨리 서둘러야 해요!",
+          tag: "오늘 아침 ③",
+          chips: [["I","나는"],["have to","~해야 한다"],["hurry","서두르다"],["now","지금"]],
+          tip: "<b>have to</b>는 ‘해브 투’보다 ‘해프 투’에 가깝게 가볍게 넘기고, <b>hurry</b>의 첫 음절 ‘<b>허</b>’에 힘을 주세요. <b>now</b>는 짧게 내려요."
+        },
+        {
+          sec: "12월 1일 (화) · 그날 아침 (계속 남겨 둔 이야기)",
           en: "I am waiting for bus 114.",
           ipa: "/a\u026a \u00e6m \u02c8we\u026at\u026a\u014b f\u0254\u02d0r b\u028cs w\u028cn w\u028cn f\u0254\u02d0r/",
           ko: '<b>아이</b> 앰 <b>웨이</b>팅 포 <b>버</b>스 원원<b>포</b>↘',
@@ -340,6 +381,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
           tip: "<b>114</b>는 숫자 그대로 <b>“원 원 포”</b>로 한 자리씩 읽어요. <b>웨이팅</b>의 t는 가볍게 굴러 ‘웨이링’처럼 들려요."
         },
         {
+          sec: "12월 1일 (화) · 그날 아침 (계속 남겨 둔 이야기)",
           en: "I cooked two eggs for breakfast.",
           ipa: "/a\u026a k\u028akt tu\u02d0 e\u0261z f\u0254\u02d0r \u02c8brekf\u0259st/",
           ko: '아이 <b>쿡</b>트 투 <b>에</b>그즈 포 <b>브렉</b>퍼스트↘',
@@ -349,6 +391,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
           tip: "<b>cooked</b>의 끝 ‘트’는 아주 작게. <b>eggs</b>는 ‘에그즈’로 z 소리를 내요. <b>for</b>는 약하게 ‘퍼’."
         },
         {
+          sec: "12월 1일 (화) · 그날 아침 (계속 남겨 둔 이야기)",
           en: "My husband did not eat it.",
           ipa: "/ma\u026a \u02c8h\u028czb\u0259nd d\u026ad n\u0251\u02d0t i\u02d0t \u026at/",
           ko: '마이 <b>허즈</b>번드 디드 <b>낫</b> <b>잇</b> 잇↘',
@@ -358,6 +401,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
           tip: "<b>did not</b>은 처음엔 ‘디드 낫’으로 또박또박. <b>eat it</b>은 ‘이릿’처럼 붙어요."
         },
         {
+          sec: "12월 1일 (화) · 그날 아침 (계속 남겨 둔 이야기)",
           en: "It makes me feel sad.",
           ipa: "/\u026at me\u026aks mi\u02d0 fi\u02d0l s\u00e6d/",
           ko: '잇 <b>메익</b>스 미 <b>필</b> <b>새</b>드↘',
@@ -454,14 +498,15 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   function $all(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
 
   /* ---------------- 카드 그리기 ---------------- */
-  function cardHTML(s, setId, i){
+  function cardHTML(s, setId, i, no){
     var chips = s.chips.map(function(c){
       return '<span class="chip"><b>'+c[0]+'</b>'+c[1]+'</span>';
     }).join("");
     var longCls = s.en.length > 26 ? " long" : "";
+    var num = (no === undefined) ? (i+1) : no;
     return ''+
     '<li class="card" data-set="'+setId+'" data-i="'+i+'">'+
-      '<div class="card-head"><span class="num">'+(i+1)+'</span><span class="tag">'+s.tag+'</span></div>'+
+      '<div class="card-head"><span class="num">'+num+'</span><span class="tag">'+s.tag+'</span></div>'+
       '<p class="en'+longCls+'">'+s.en+'</p>'+
       '<p class="ipa">'+s.ipa+'</p>'+
       '<p class="ko">['+s.ko+']</p>'+
@@ -495,11 +540,19 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   var STATES = {};    // "setId-0" -> recording / recognition state
 
   setsEl.innerHTML = SETS.map(function(set){
+    var lastSec = null, no = 0;
+    var items = set.sentences.map(function(s,i){
+      var head = "";
+      if(s.sec && s.sec !== lastSec){
+        lastSec = s.sec; no = 0;
+        head = '<li class="sechead"><span class="dot"></span><span class="txt">'+s.sec+'</span><span class="rule"></span></li>';
+      }
+      no++;
+      return head + cardHTML(s, set.id, i, no);
+    }).join("");
     return '<section class="set" data-set="'+set.id+'">'+
       '<p class="setnote">'+set.note+'</p>'+
-      '<ol class="cards">'+
-        set.sentences.map(function(s,i){ return cardHTML(s, set.id, i); }).join("")+
-      '</ol>'+
+      '<ol class="cards">'+ items +'</ol>'+
     '</section>';
   }).join("");
 
