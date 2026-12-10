@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF7EE">
-<title>왕초보 영어 발음 체크 · 12월 6일 (3문장 + 내 아침 이야기)</title>
-<meta name="description" content="오늘의 왕초보 영어 3문장(주일 아침 휴식 · 쉬운 경제 뉴스 한 줄)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
+<title>왕초보 영어 발음 체크 · 12월 11일 (3문장 + 내 아침 이야기)</title>
+<meta name="description" content="오늘의 왕초보 영어 3문장(금요일 마무리 · 간밤 기술주 뉴스 한 줄)과 내 아침 이야기 4문장을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
 <style>
 /* ==========================================================
    왕초보 영어 발음 체크 학습기 · 단일 HTML
@@ -233,8 +233,8 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <header>
     <div class="topline">
-      <span class="badge">🔥 17일 연속</span>
-      <span class="badge plain">2026. 12. 6. 일요일</span>
+      <span class="badge">🔥 21일 연속</span>
+      <span class="badge plain">2026. 12. 11. 금요일</span>
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
@@ -257,7 +257,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>비 오는 월요일 · 쉬운 경제 뉴스</small>
+      오늘의 3문장<small>금요일 마무리 · 간밤 기술주 뉴스</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 1일 아침 4문장</small>
@@ -286,41 +286,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-07";
+  var TODAY = "2026-12-11";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 비 오는 목요일 · 쉬운 경제 뉴스 한 줄 · 2026년 12월 10일 (20일째)",
+      note: "오늘의 3문장 · 금요일 마무리 · 간밤 기술주 뉴스 한 줄 · 2026년 12월 11일 (21일째)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "Take care on the wet road.",
-          ipa: "/teɪk ker ɑːn ðə wet roʊd/",
-          ko: '<b>테</b>이크 케어 온 더 <b>웻</b> <b>로</b>드 ↘',
-          mean: "젖은 길 조심하세요.",
-          tag: "비 오는 아침 ①",
-          chips: [["Take care","조심하다"],["on","위에서"],["the wet road","젖은 길"]],
-          tip: "<b>Take care</b>는 ‘테이크 케어’처럼 k 소리를 한 번에 이어 주면 자연스러워요."
+          en: "Almost done for this week.",
+          ipa: "/ˈɔːlmoʊst dʌn fɔːr ðɪs wiːk/",
+          ko: '<b>올</b>모우스트 <b>던</b> ↗ 포어 디스 <b>위</b>크 ↘',
+          mean: "이번 주 일도 거의 끝나 가요.",
+          tag: "금요일 마무리 ①",
+          chips: [["Almost","거의"],["done","끝난"],["for","~동안"],["this week","이번 주"]],
+          tip: "<b>Almost</b>의 끝 t는 거의 삼키고, <b>done</b>에 힘을 주세요. <b>for</b>는 약하게 ‘퍼’에 가깝게 지나가요."
         },
         {
-          en: "Let's have a warm lunch today.",
-          ipa: "/lets hæv ə wɔːrm lʌntʃ təˈdeɪ/",
-          ko: '<b>렛츠</b> 해브 어 <b>웜</b> <b>런</b>치 터<b>데</b>이 ↘',
-          mean: "오늘 따뜻한 점심 먹어요.",
-          tag: "따뜻한 점심 ②",
-          chips: [["Let's","우리 ~하자"],["have","먹다"],["a warm lunch","따뜻한 점심"],["today","오늘"]],
-          tip: "<b>have a</b>는 ‘해버’처럼 부드럽게 이어 읽고, <b>warm</b>은 입을 둥글게 모아 ‘웜’ 해요."
+          en: "Enjoy your Friday night.",
+          ipa: "/ɪnˈdʒɔɪ jʊr ˈfraɪdeɪ naɪt/",
+          ko: '인<b>조</b>이 ↗ 유어 <b>프라</b>이데이 <b>나</b>이트 ↘',
+          mean: "금요일 밤 즐겁게 보내세요.",
+          tag: "금요일 밤 인사 ②",
+          chips: [["Enjoy","즐기다"],["your","당신의"],["Friday night","금요일 밤"]],
+          tip: "<b>Enjoy</b>는 두 번째 음절 ‘<b>조이</b>’에 힘을 주고, <b>Friday night</b>는 ‘프라이데이 나이트’로 붙여 읽어요."
         },
         {
-          en: "The Fed raised rates slightly.",
-          ipa: "/ðə fed reɪzd reɪts ˈslaɪtli/",
-          ko: '더 <b>페</b>드 <b>레</b>이즈드 <b>레</b>이츠 <b>슬라</b>이틀리 ↘',
-          mean: "미 연준이 금리를 소폭 올렸어요.",
-          tag: "📰 쉬운 경제 뉴스 ③",
-          chips: [["The Fed","미 연준"],["raised","올렸다"],["rates","금리"],["slightly","소폭"]],
-          tip: "<b>raised</b>(올렸다)와 <b>rates</b>(금리)의 ‘레이’ 소리를 헷갈리지 않게 끝음(즈드 / 츠)을 구분해요."
+          en: "Tech stocks fell sharply overnight.",
+          ipa: "/tek stɑːks fel ˈʃɑːrpli ˌoʊvərˈnaɪt/",
+          ko: '테크 <b>스탁</b>스 ↗ <b>펠</b> <b>샤</b>프리 <b>오우</b>버나이트 ↘',
+          mean: "간밤에 기술주들이 크게 떨어졌어요.",
+          tag: "📰 간밤 기술주 뉴스 ③",
+          chips: [["Tech stocks","기술주들이"],["fell","떨어졌다"],["sharply","크게"],["overnight","밤사이에"]],
+          tip: "<b>stocks</b> 끝 ‘스’는 살짝, <b>fell</b>은 짧게 ‘펠’. <b>overnight</b>는 ‘오우버나이트’로 한 번에 이어 읽어요."
         }
       ]
     },
