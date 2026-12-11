@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF7EE">
-<title>왕초보 영어 발음 체크 · 12월 11일 (3문장 + 내 아침 이야기)</title>
-<meta name="description" content="오늘의 왕초보 영어 3문장(금요일 · 나의 오늘 아침 이야기)과 내 아침 이야기 7문장(12월 11일 3문장 + 12월 1일 4문장)을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
+<title>왕초보 영어 발음 체크 · 12월 12일 (3문장 + 내 아침 이야기)</title>
+<meta name="description" content="오늘의 왕초보 영어 3문장(토요일 · 외출 준비와 쉬운 유가 뉴스)과 내 아침 이야기 7문장(12월 11일 3문장 + 12월 1일 4문장)을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
 <style>
 /* ==========================================================
    왕초보 영어 발음 체크 학습기 · 단일 HTML
@@ -243,8 +243,8 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <header>
     <div class="topline">
-      <span class="badge">🔥 21일 연속</span>
-      <span class="badge plain">2026. 12. 11. 금요일</span>
+      <span class="badge">🔥 22일 연속</span>
+      <span class="badge plain">2026. 12. 12. 토요일</span>
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
@@ -267,7 +267,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>금요일 · 나의 오늘 아침 이야기</small>
+      오늘의 3문장<small>토요일 · 외출 준비 &amp; 쉬운 유가 뉴스</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 11일 · 12월 1일 7문장</small>
@@ -296,77 +296,77 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-11";
+  var TODAY = "2026-12-12";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 금요일 · 나의 오늘 아침 이야기 · 2026년 12월 11일 (21일째)",
+      note: "오늘의 3문장 · 토요일 · 외출 준비 & 쉬운 유가 뉴스 · 2026년 12월 12일 (22일째)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "I woke up at three.",
-          ipa: "/aɪ woʊk ʌp æt θriː/",
-          ko: '아이 <b>우옥</b> 업 ↗ 앳 <b>쓰</b>리 ↘',
-          mean: "새벽 3시에 깼어요.",
-          tag: "오늘 아침 ①",
-          chips: [["I","나는"],["woke up","일어났다"],["at three","세 시에"]],
-          tip: "<b>woke up</b>은 ‘우옥업’처럼 붙여 읽어요. <b>three</b>의 th는 혀끝을 이 사이에 살짝 내밀어 ‘쓰’로 내고, 끝에 힘을 빼며 내려 주세요."
+          en: "I need to leave early.",
+          ipa: "/aɪ niːd tə liːv ˈɜːrli/",
+          ko: '아이 <b>니드</b> 터 <b>리브</b> <b>얼</b>리 ↘',
+          mean: "일찍 출발해야 해요.",
+          tag: "토요일 외출 ①",
+          chips: [["I","나는"],["need to","~해야 해요"],["leave","출발하다"],["early","일찍"]],
+          tip: "<b>need to</b>는 ‘니드 투’보다 ‘니러’에 가깝게 부드럽게 이어 읽어요. <b>leave</b>는 윗니로 아랫입술을 살짝 물며 ‘리브’, <b>early</b>의 ‘<b>얼</b>’에 힘을 주고 끝을 내려 주세요."
         },
         {
-          en: "I made breakfast and cut apples.",
-          ipa: "/aɪ meɪd ˈbrekfəst ænd kʌt ˈæpəlz/",
-          ko: '아이 <b>메이드</b> <b>브렉</b>퍼스트 ↗ 앤드 <b>컷</b> <b>애</b>플즈 ↘',
-          mean: "아침밥을 차리고 사과를 깎았어요.",
-          tag: "오늘 아침 ②",
-          chips: [["I","나는"],["made","만들었다"],["breakfast","아침밥"],["and","그리고"],["cut","깎았다"],["apples","사과"]],
-          tip: "<b>made</b>의 끝 d는 가볍게 닿기만 하고, <b>breakfast</b>는 앞 ‘<b>브렉</b>’에 힘을 주세요. <b>cut apples</b>는 ‘커태플즈’처럼 이어 읽어요."
+          en: "Let us check the place.",
+          ipa: "/let ʌs tʃek ðə pleɪs/",
+          ko: '렛 어스 <b>첵</b> 더 <b>플레이스</b> ↘',
+          mean: "장소를 확인해 봅시다.",
+          tag: "토요일 외출 ②",
+          chips: [["Let us","우리 ~하자"],["check","확인하다"],["the place","그 장소"]],
+          tip: "<b>Let us</b>는 ‘렛 어스’로 또박또박 읽어요(일상에서는 ‘렛츠’로 줄여도 같은 뜻). <b>check</b>는 끝 ‘첵’을 짧고 또렷하게, <b>place</b>는 ‘<b>플</b>’에 힘을 주세요."
         },
         {
-          en: "I have to hurry now.",
-          ipa: "/aɪ hæv tuː ˈhɜːri naʊ/",
-          ko: '아이 <b>해브</b> 투 <b>허</b>리 <b>나</b>우 ↘',
-          mean: "지금 빨리 서둘러야 해요!",
-          tag: "오늘 아침 ③",
-          chips: [["I","나는"],["have to","~해야 한다"],["hurry","서두르다"],["now","지금"]],
-          tip: "<b>have to</b>는 ‘해브 투’보다 ‘해프 투’에 가깝게 가볍게 넘기고, <b>hurry</b>의 첫 음절 ‘<b>허</b>’에 힘을 주세요. <b>now</b>는 짧게 내려요."
+          en: "Oil prices fell sharply today.",
+          ipa: "/ɔɪl ˈpraɪsɪz fel ˈʃɑːrpli təˈdeɪ/",
+          ko: '<b>오일</b> <b>프라</b>이시즈 <b>펠</b> <b>샤</b>플리 터<b>데이</b> ↘',
+          mean: "오늘 국제 유가가 크게 떨어졌어요.",
+          tag: "📰 쉬운 경제 뉴스 ③",
+          chips: [["Oil prices","국제 유가가"],["fell","떨어졌다"],["sharply","크게"],["today","오늘"]],
+          tip: "<b>Oil</b>은 입을 동그랗게 모아 ‘오일’, <b>prices</b>는 ‘프라이시즈’로 끝을 ‘즈’로 가볍게 내요. <b>fell</b>과 <b>sharply</b>에 힘을 주면 ‘크게 떨어졌다’는 느낌이 살아나요."
         }
       ]
     },
     {
       id: "morning",
       label: "내 아침 이야기",
-      note: "12월 11일(오늘)과 12월 1일, 두 번의 아침 이야기를 영어로 옮긴 연습이에요 · 오늘 3문장 + 12월 1일 4문장 (언제든 다시 연습해 보세요)",
+      note: "12월 11일과 12월 1일, 두 번의 아침 이야기를 영어로 옮긴 연습이에요 · 12월 11일 3문장 + 12월 1일 4문장 (언제든 다시 연습해 보세요)",
       allLabel: "일곱 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          sec: "12월 11일 (금) · 오늘 아침",
+          sec: "12월 11일 (금) · 그날 아침",
           en: "I woke up at three.",
           ipa: "/aɪ woʊk ʌp æt θriː/",
           ko: '아이 <b>우옥</b> 업 ↗ 앳 <b>쓰</b>리 ↘',
           mean: "새벽 3시에 깼어요.",
-          tag: "오늘 아침 ①",
+          tag: "12월 11일 ①",
           chips: [["I","나는"],["woke up","일어났다"],["at three","세 시에"]],
           tip: "<b>woke up</b>은 ‘우옥업’처럼 붙여 읽어요. <b>three</b>의 th는 혀끝을 이 사이에 살짝 내밀어 ‘쓰’로 내고, 끝에 힘을 빼며 내려 주세요."
         },
         {
-          sec: "12월 11일 (금) · 오늘 아침",
+          sec: "12월 11일 (금) · 그날 아침",
           en: "I made breakfast and cut apples.",
           ipa: "/aɪ meɪd ˈbrekfəst ænd kʌt ˈæpəlz/",
           ko: '아이 <b>메이드</b> <b>브렉</b>퍼스트 ↗ 앤드 <b>컷</b> <b>애</b>플즈 ↘',
           mean: "아침밥을 차리고 사과를 깎았어요.",
-          tag: "오늘 아침 ②",
+          tag: "12월 11일 ②",
           chips: [["I","나는"],["made","만들었다"],["breakfast","아침밥"],["and","그리고"],["cut","깎았다"],["apples","사과"]],
           tip: "<b>made</b>의 끝 d는 가볍게 닿기만 하고, <b>breakfast</b>는 앞 ‘<b>브렉</b>’에 힘을 주세요. <b>cut apples</b>는 ‘커태플즈’처럼 이어 읽어요."
         },
         {
-          sec: "12월 11일 (금) · 오늘 아침",
+          sec: "12월 11일 (금) · 그날 아침",
           en: "I have to hurry now.",
           ipa: "/aɪ hæv tuː ˈhɜːri naʊ/",
           ko: '아이 <b>해브</b> 투 <b>허</b>리 <b>나</b>우 ↘',
           mean: "지금 빨리 서둘러야 해요!",
-          tag: "오늘 아침 ③",
+          tag: "12월 11일 ③",
           chips: [["I","나는"],["have to","~해야 한다"],["hurry","서두르다"],["now","지금"]],
           tip: "<b>have to</b>는 ‘해브 투’보다 ‘해프 투’에 가깝게 가볍게 넘기고, <b>hurry</b>의 첫 음절 ‘<b>허</b>’에 힘을 주세요. <b>now</b>는 짧게 내려요."
         },
