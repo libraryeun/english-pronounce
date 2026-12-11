@@ -218,7 +218,6 @@ function go(dir){
   const target = idx + dir;
   if (target < 0 || target >= CARDS.length) return;
   animating = true;
-  stopAuto();
 
   // the incoming card is already painted on the back leaf
   leafBack.style.transition = 'none';
@@ -260,6 +259,7 @@ function tick(){
     tick();
   }, CARDS[idx].dwell || 2400);
 }
+
 function startAuto(){
   playing = true;
   btnPlay.classList.add('on');
@@ -274,13 +274,13 @@ function stopAuto(){
   btnPlay.textContent = '▶ 자동 넘기기';
 }
 
-btnNext.addEventListener('click', next);
-btnPrev.addEventListener('click', prev);
+btnNext.addEventListener('click', () => { stopAuto(); next(); });
+btnPrev.addEventListener('click', () => { stopAuto(); prev(); });
 btnPlay.addEventListener('click', () => playing ? stopAuto() : startAuto());
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); next(); }
-  if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
+  if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); stopAuto(); next(); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); stopAuto(); prev(); }
 });
 
 /* swipe */
