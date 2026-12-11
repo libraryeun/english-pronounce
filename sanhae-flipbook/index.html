@@ -341,8 +341,8 @@ window.addEventListener('hashchange', () => {
   if (m) jumpTo(parseInt(m[1], 10));
 });
 
+const m0 = (location.hash || '').match(/^#(\d{1,2})$/);
 paint();
-const m0 = location.hash.match(/^#(\d{1,2})$/);
 if (m0) jumpTo(parseInt(m0[1], 10));
 setTimeout(() => { btnPlay.focus({preventScroll:true}); btnPlay.blur(); }, 400);
 </script>
