@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 · 산해의 토론토 · 플립북</title>
+<meta name="description" content="2026년 겨울, 산해가 다녀온 토론토와 나이아가라. 엄마가 모은 40장의 장면.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 · SANHAE IN TORONTO">
+<meta property="og:description" content="엄마가 모은 겨울 장면 40장. 손으로 넘겨 보세요.">
+<meta property="og:image" content="https://libraryeun.github.io/sanhae-flipbook/img/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F1E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F1E6; --paper2:#EFE6D6; --ink:#241F1B; --muted:#7C7266;
+    --gold:#A9884F; --card-bg:#FFFDF8;
+    --w: min(94vw, 560px);
+    --ratio: 0.7183;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:
+      radial-gradient(120% 80% at 50% 0%, #FFFBF2 0%, var(--paper) 45%, var(--paper2) 100%);
+    color:var(--ink);
+    font-family:'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    display:flex; flex-direction:column; min-height:100dvh; overflow:hidden;
+    touch-action:pan-y;
+  }
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:calc(env(safe-area-inset-top) + 14px) 18px 6px;
+    font-size:10px; letter-spacing:.22em; color:var(--muted); text-transform:uppercase;
+  }
+  header .brand{font-family:'Nanum Myeongjo',serif; letter-spacing:.18em;}
+  header .counter b{color:var(--ink); font-weight:700;}
+  main{flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:6px 0 0;}
+
+  .book{
+    width:var(--w); aspect-ratio: 71 / 51; margin:0 auto; position:relative;
+    perspective: 1600px; perspective-origin: 0% 50%;
+  }
+  .leaf{
+    position:absolute; inset:0; transform-origin: left center;
+    border-radius:8px; overflow:hidden; background:var(--card-bg);
+    box-shadow: 0 18px 34px -18px rgba(60,44,28,.55), 0 3px 8px rgba(60,44,28,.14);
+    will-change: transform, opacity; backface-visibility:hidden;
+  }
+  .leaf img{width:100%; height:100%; object-fit:cover; display:block; -webkit-user-drag:none;}
+  .leaf .num{
+    position:absolute; right:8px; bottom:8px; min-width:26px; text-align:center;
+    padding:2px 6px; border-radius:5px; background:rgba(0,0,0,.42); color:#fff;
+    font-size:10px; letter-spacing:.08em;
+  }
+  .leaf .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,0) 38%);}
+
+  /* cover */
+  .cover-text{position:absolute; left:16px; right:16px; top:14px; color:#fff;}
+  .cover-text .year{font-size:10px; letter-spacing:.3em; opacity:.88;}
+  .cover-text h1{
+    font-family:'Nanum Myeongjo',serif; font-weight:800; margin:6px 0 0;
+    font-size:clamp(20px,6.4vw,30px); letter-spacing:.08em; line-height:1.15;
+    text-shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+  .cover-text .rule{width:56px; height:1px; background:rgba(255,255,255,.6); margin:10px 0 8px;}
+  .cover-text p{margin:0; font-size:13px; letter-spacing:.04em; opacity:.94;}
+  .cover-hint{
+    position:absolute; left:0; right:0; bottom:12px; text-align:center; color:#fff;
+    font-size:11px; letter-spacing:.16em; opacity:.9; animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0); opacity:.75} 50%{transform:translateY(-4px); opacity:1}}
+
+  /* ending */
+  .end{
+    position:absolute; inset:0; background:linear-gradient(180deg,#FFFCF4,#F7EEDD);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:16px 18px; gap:6px;
+    border:1px solid rgba(169,136,79,.5); box-shadow:inset 0 0 0 5px rgba(255,255,255,.6);
+  }
+  .end .to{font-size:9px; letter-spacing:.34em; color:#8A7450;}
+  .end h2{
+    font-family:'Nanum Myeongjo',serif; font-weight:800; margin:3px 0 2px;
+    font-size:clamp(15px,4.6vw,21px); letter-spacing:.02em;
+  }
+  .end .gift{font-size:22px; line-height:1;}
+  .end p{margin:0; font-size:11.5px; color:#5A5045; letter-spacing:.02em;}
+  .end .sign{font-size:10px; color:#8A7A63; letter-spacing:.12em; margin-top:2px;}
+
+  .meta{width:var(--w); margin:0 auto; padding:0 4px; min-height:86px;}
+  .meta .sec{font-size:10px; letter-spacing:.2em; color:var(--gold); text-transform:uppercase;}
+  .meta h2{
+    font-family:'Nanum Myeongjo',serif; font-weight:700; font-size:clamp(17px,4.6vw,22px);
+    margin:6px 0 2px; line-height:1.35; letter-spacing:.01em;
+  }
+  .meta p{margin:0; color:var(--muted); font-size:12.5px; letter-spacing:.04em;}
+
+  footer{padding:0 18px calc(env(safe-area-inset-bottom) + 14px);}
+  .progress{height:2px; background:rgba(36,31,27,.12); border-radius:2px; overflow:hidden; margin-bottom:12px;}
+  .progress i{display:block; height:100%; width:2.5%; background:var(--gold); transition:width .3s ease;}
+  .controls{display:flex; align-items:center; justify-content:center; gap:12px;}
+  button{
+    font-family:inherit; color:var(--ink); background:rgba(255,255,255,.7);
+    border:1px solid rgba(36,31,27,.14); border-radius:999px;
+    padding:11px 18px; font-size:13px; letter-spacing:.04em; cursor:pointer;
+    transition:transform .12s ease, background .2s ease;
+  }
+  button:active{transform:scale(.96);}
+  button.nav{width:46px; height:46px; padding:0; font-size:20px; line-height:1;}
+  button.on{background:var(--ink); color:#FFF8EC; border-color:var(--ink);}
+  button:disabled{opacity:.35;}
+
+  .loading{
+    position:fixed; inset:0; display:grid; place-items:center; background:var(--paper);
+    color:var(--muted); font-size:12px; letter-spacing:.16em; z-index:20; transition:opacity .4s;
+  }
+  .loading.gone{opacity:0; pointer-events:none;}
+  @media (min-height:760px){ :root{--w: min(94vw, 620px);} }
+  @media (min-width:820px){
+    :root{--w: min(78vw, 760px);}
+    body{padding-bottom:8px;}
+  }
+</style>
+</head>
+<body>
+<div class="loading" id="loading">사진을 불러오는 중…</div>
+
+<header>
+  <span class="brand">2026 · SANHAE IN TORONTO</span>
+  <span class="counter"><b id="cur">1</b> / 40</span>
+</header>
+
+<main>
+  <div class="book" id="book">
+    <div class="leaf" id="leafBack"></div>
+    <div class="leaf" id="leafFront"></div>
+  </div>
+  <div class="meta">
+    <div class="sec" id="sec"></div>
+    <h2 id="cap"></h2>
+    <p id="sub"></p>
+  </div>
+</main>
+
+<footer>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="controls">
+    <button class="nav" id="prev" aria-label="이전 장">‹</button>
+    <button id="play" aria-label="자동 넘기기">▶ 자동 넘기기</button>
+    <button class="nav" id="next" aria-label="다음 장">›</button>
+  </div>
+</footer>
+
+<script>
+const CARDS = [{"n": 1, "cap": "SANHAE IN TORONTO", "sub": "엄마가 모은 겨울 장면들", "sec": "", "dwell": 0, "kind": "cover", "img": "img/01.jpg"}, {"n": 2, "cap": "핑크 우비를 입고", "sub": "Niagara Falls · 첫날", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/02.jpg"}, {"n": 3, "cap": "폭포 물보라 속에서", "sub": "Niagara Falls", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/03.jpg"}, {"n": 4, "cap": "같이 온 셋, 젖은 갑판", "sub": "Niagara Falls", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/04.jpg"}, {"n": 5, "cap": "거꾸로 찍힌 한 장", "sub": "Niagara Falls", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/05.jpg"}, {"n": 6, "cap": "폭포 위로 터진 불꽃", "sub": "Niagara Falls · 밤", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/06.jpg"}, {"n": 7, "cap": "불꽃이 지던 밤", "sub": "Niagara Falls · 밤", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/07.jpg"}, {"n": 8, "cap": "조명 켜진 폭포", "sub": "Niagara Falls · 밤", "sec": "나이아가라 · 첫날", "dwell": 1900, "kind": "frame", "img": "img/08.jpg"}, {"n": 9, "cap": "스물둘, 셋이서", "sub": "소원 · 의린 그리고 산해", "sec": "나이아가라 · 첫날", "dwell": 2600, "kind": "photo", "img": "img/09.jpg"}, {"n": 10, "cap": "세인트로렌스 마켓의 오후", "sub": "St. Lawrence Market", "sec": "토론토 1일차 · 시장과 박물관", "dwell": 2600, "kind": "photo", "img": "img/10.jpg"}, {"n": 11, "cap": "토마토가 제일 빨갛던 가판", "sub": "St. Lawrence Market", "sec": "토론토 1일차 · 시장과 박물관", "dwell": 2600, "kind": "photo", "img": "img/11.jpg"}, {"n": 12, "cap": "마켓 안의 산타", "sub": "St. Lawrence Market", "sec": "토론토 1일차 · 시장과 박물관", "dwell": 2600, "kind": "photo", "img": "img/12.jpg"}, {"n": 13, "cap": "ROM 앞, 하늘은 흐렸지만", "sub": "Royal Ontario Museum", "sec": "토론토 1일차 · 시장과 박물관", "dwell": 2600, "kind": "photo", "img": "img/13.jpg"}, {"n": 14, "cap": "공룡이 서 있는 홀", "sub": "Royal Ontario Museum", "sec": "토론토 1일차 · 시장과 박물관", "dwell": 2600, "kind": "photo", "img": "img/14.jpg"}, {"n": 15, "cap": "다이아몬드는 조용히 빛나고", "sub": "Royal Ontario Museum", "sec": "토론토 1일차 · 시장과 박물관", "dwell": 2600, "kind": "photo", "img": "img/15.jpg"}, {"n": 16, "cap": "PAI에서 태국음식 한 상", "sub": "PAI · 18 Duncan St.", "sec": "토론토 2일차 · 저녁", "dwell": 2600, "kind": "photo", "img": "img/16.jpg"}, {"n": 17, "cap": "TORONTO 사인 앞에서", "sub": "Nathan Phillips Square", "sec": "토론토 2일차 · 저녁", "dwell": 2600, "kind": "photo", "img": "img/17.jpg"}, {"n": 18, "cap": "겨울 마을로 들어서는 길", "sub": "Distillery Winter Village", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/18.jpg"}, {"n": 19, "cap": "아침의 회색 하늘", "sub": "Distillery Winter Village", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/19.jpg"}, {"n": 20, "cap": "같은 자리, 파란 하늘", "sub": "Distillery Winter Village", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/20.jpg"}, {"n": 21, "cap": "크리스마스까지 스무 날", "sub": "Countdown to Christmas", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/21.jpg"}, {"n": 22, "cap": "사람들 사이에서", "sub": "Distillery Winter Village", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/22.jpg"}, {"n": 23, "cap": "골목 지도 한 장", "sub": "Winter Village Map", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/23.jpg"}, {"n": 24, "cap": "SOMA에서 든 한 잔", "sub": "SOMA chocolatemaker", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/24.jpg"}, {"n": 25, "cap": "종이 배에 담긴 크레페", "sub": "Brûléed crêpe", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/25.jpg"}, {"n": 26, "cap": "demetres 앞에서 기다린 시간", "sub": "Demetres", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/26.jpg"}, {"n": 27, "cap": "브륄레 크레페, 겉은 딱딱", "sub": "Demetres", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/27.jpg"}, {"n": 28, "cap": "캐럴 부르는 네 사람", "sub": "Victorian carolers", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 1900, "kind": "frame", "img": "img/28.jpg"}, {"n": 29, "cap": "캐럴 부르는 네 사람", "sub": "Victorian carolers", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 1900, "kind": "frame", "img": "img/29.jpg"}, {"n": 30, "cap": "캐럴 부르는 네 사람", "sub": "Victorian carolers", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 1900, "kind": "frame", "img": "img/30.jpg"}, {"n": 31, "cap": "창가의 순록들", "sub": "Reindeer window", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 1900, "kind": "frame", "img": "img/31.jpg"}, {"n": 32, "cap": "창가의 순록들", "sub": "Reindeer window", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 1900, "kind": "frame", "img": "img/32.jpg"}, {"n": 33, "cap": "회전목마는 늘 켜져 있고", "sub": "Carousel", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/33.jpg"}, {"n": 34, "cap": "딸기 레모네이드 한 잔", "sub": "Juice stand", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/34.jpg"}, {"n": 35, "cap": "혼자여도 좋았던 저녁", "sub": "Distillery Winter Village", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/35.jpg"}, {"n": 36, "cap": "묵은 방, 로비의 트리", "sub": "Lobby", "sec": "디스틸러리 · 아침부터 밤까지", "dwell": 2600, "kind": "photo", "img": "img/36.jpg"}, {"n": 37, "cap": "유니온 역 앞, York St", "sub": "RAIL OFFICES · Union Station", "sec": "마지막 날 · 귀가", "dwell": 2600, "kind": "photo", "img": "img/37.jpg"}, {"n": 38, "cap": "유니온 역에서 공항으로", "sub": "Union Station → YVR", "sec": "마지막 날 · 귀가", "dwell": 2600, "kind": "photo", "img": "img/38.jpg"}, {"n": 39, "cap": "돌아오는 길의 한 끼", "sub": "크림 파스타와 아이스 아메리카노", "sec": "마지막 날 · 귀가", "dwell": 2600, "kind": "photo", "img": "img/39.jpg"}, {"n": 40, "cap": "엄마가 보내는 작은 연말 선물", "sub": "밴쿠버에서 토론토까지, 잘 다녀왔어.", "sec": "", "dwell": 0, "kind": "end", "img": null}];
+
+const leafFront = document.getElementById('leafFront');
+const leafBack  = document.getElementById('leafBack');
+const elSec = document.getElementById('sec');
+const elCap = document.getElementById('cap');
+const elSub = document.getElementById('sub');
+const elCur = document.getElementById('cur');
+const elBar = document.getElementById('bar');
+const btnPrev = document.getElementById('prev');
+const btnNext = document.getElementById('next');
+const btnPlay = document.getElementById('play');
+const loading = document.getElementById('loading');
+
+let idx = 0, playing = false, timer = null, animating = false;
+
+function faceHTML(card){
+  if (card.kind === 'end'){
+    return `<div class="end">
+      <div class="to">TO &nbsp;SANHAE</div>
+      <h2>${card.cap}</h2>
+      <div class="gift">🎁</div>
+      <p>${card.sub}</p>
+      <div class="sign">2026년 12월 · 엄마가</div>
+    </div>`;
+  }
+  if (card.kind === 'cover'){
+    return `<img src="${card.img}" alt="산해, 디스틸러리 겨울 마을" decoding="async">
+      <div class="shade"></div>
+      <div class="cover-text">
+        <div class="year">2026</div>
+        <h1>SANHAE<br>IN TORONTO</h1>
+        <div class="rule"></div>
+        <p>${card.sub}</p>
+      </div>
+      <div class="cover-hint">옆으로 밀어 펼치기 &nbsp;→</div>`;
+  }
+  return `<img src="${card.img}" alt="${card.cap}" decoding="async" loading="lazy">
+          <div class="num">${String(card.n).padStart(2,'0')}</div>`;
+}
+
+function paint(){
+  const card = CARDS[idx];
+  leafFront.innerHTML = faceHTML(card);
+  const nb = CARDS[Math.min(idx + 1, CARDS.length - 1)];
+  leafBack.innerHTML = faceHTML(nb);
+  elCur.textContent = card.n;
+  elBar.style.width = (card.n / CARDS.length * 100) + '%';
+  elSec.textContent = card.sec || (card.kind === 'end' ? 'THE END' : '');
+  elCap.textContent = card.kind === 'cover' ? '산해의 토론토, 겨울 수첩' : (card.kind === 'end' ? '엔딩 카드' : card.cap);
+  elSub.textContent = card.kind === 'cover' ? '40장의 카드를 한 장씩. 손으로 넘겨 보세요.'
+                    : (card.kind === 'end' ? '처음부터 다시 보려면 ‹ 버튼을 눌러 주세요.' : card.sub);
+  btnPrev.disabled = idx === 0;
+  btnNext.disabled = idx === CARDS.length - 1;
+}
+
+function go(dir){
+  if (animating) return;
+  const target = idx + dir;
+  if (target < 0 || target >= CARDS.length) return;
+  animating = true;
+  stopAuto();
+
+  // the incoming card is already painted on the back leaf
+  leafBack.style.transition = 'none';
+  leafBack.style.transform = 'none';
+  leafBack.style.opacity = '1';
+
+  leafFront.style.transition = 'transform .46s cubic-bezier(.3,.7,.25,1), opacity .46s ease';
+  leafFront.style.transform = dir > 0 ? 'rotateY(-104deg)' : 'rotateY(0deg)';
+  leafFront.style.opacity = dir > 0 ? '0' : '1';
+
+  if (dir < 0){
+    // coming back: show previous card turning in from the left
+    leafFront.style.transform = 'rotateY(-104deg)';
+    requestAnimationFrame(() => {
+      leafFront.style.transition = 'transform .46s cubic-bezier(.3,.7,.25,1), opacity .3s ease';
+      leafFront.style.transform = 'rotateY(0deg)';
+    });
+  }
+
+  setTimeout(() => {
+    idx = target;
+    paint();
+    leafFront.style.transition = 'none';
+    leafFront.style.transform = 'none';
+    leafFront.style.opacity = '1';
+    animating = false;
+  }, 470);
+}
+
+function next(){ go(1); }
+function prev(){ go(-1); }
+
+/* autoplay */
+function tick(){
+  timer = setTimeout(() => {
+    if (!playing) return;
+    if (idx >= CARDS.length - 1){ stopAuto(); return; }
+    next();
+    tick();
+  }, CARDS[idx].dwell || 2400);
+}
+function startAuto(){
+  playing = true;
+  btnPlay.classList.add('on');
+  btnPlay.textContent = '❚❚ 멈추기';
+  if (idx === CARDS.length - 1){ idx = 0; paint(); }
+  tick();
+}
+function stopAuto(){
+  playing = false;
+  clearTimeout(timer);
+  btnPlay.classList.remove('on');
+  btnPlay.textContent = '▶ 자동 넘기기';
+}
+
+btnNext.addEventListener('click', next);
+btnPrev.addEventListener('click', prev);
+btnPlay.addEventListener('click', () => playing ? stopAuto() : startAuto());
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); prev(); }
+});
+
+/* swipe */
+let sx = 0, sy = 0, dragging = false, decided = false, dx = 0;
+const book = document.getElementById('book');
+book.addEventListener('pointerdown', e => {
+  if (animating) return;
+  dragging = true; decided = false; sx = e.clientX; sy = e.clientY; dx = 0;
+  leafFront.style.transition = 'none';
+  book.setPointerCapture(e.pointerId);
+});
+book.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  dx = e.clientX - sx;
+  const dy = e.clientY - sy;
+  if (!decided){
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    decided = true;
+    if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; }
+  }
+  const p = Math.max(-1, Math.min(1, dx / (book.clientWidth * 0.9)));
+  const ang = p < 0 ? p * 100 : p * 26;
+  leafFront.style.transform = `rotateY(${ang}deg)`;
+  leafFront.style.opacity = String(1 - Math.abs(Math.min(0, p)) * 0.9);
+});
+function endDrag(){
+  if (!dragging) return;
+  dragging = false;
+  const p = dx / (book.clientWidth * 0.9);
+  leafFront.style.transition = 'transform .34s cubic-bezier(.3,.7,.25,1), opacity .34s ease';
+  if (p < -0.18){ stopAuto(); go(1); }
+  else if (p > 0.18 && idx > 0){ stopAuto(); go(-1); }
+  else { leafFront.style.transform = 'rotateY(0deg)'; leafFront.style.opacity = '1'; }
+}
+book.addEventListener('pointerup', endDrag);
+book.addEventListener('pointercancel', endDrag);
+
+/* preload */
+let loaded = 0;
+const total = CARDS.filter(c => c.img).length;
+CARDS.forEach(c => {
+  if (!c.img) { loaded++; return; }
+  const im = new Image();
+  im.onload = im.onerror = () => {
+    loaded++;
+    if (loaded >= Math.min(4, total)) loading.classList.add('gone');
+  };
+  im.src = c.img;
+});
+setTimeout(() => loading.classList.add('gone'), 2500);
+
+paint();
+setTimeout(() => { btnPlay.focus({preventScroll:true}); btnPlay.blur(); }, 400);
+</script>
+</body>
+</html>
