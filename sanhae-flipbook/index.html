@@ -219,20 +219,30 @@ function go(dir){
   if (target < 0 || target >= CARDS.length) return;
   animating = true;
 
-  // the incoming card is already painted on the back leaf
-  leafBack.style.transition = 'none';
-  leafBack.style.transform = 'none';
-  leafBack.style.opacity = '1';
+  const cardNow = CARDS[idx], cardNext = CARDS[target];
+  const ease = 'transform .46s cubic-bezier(.3,.7,.25,1), opacity .46s ease';
 
-  leafFront.style.transition = 'transform .46s cubic-bezier(.3,.7,.25,1), opacity .46s ease';
-  leafFront.style.transform = dir > 0 ? 'rotateY(-104deg)' : 'rotateY(0deg)';
-  leafFront.style.opacity = dir > 0 ? '0' : '1';
-
-  if (dir < 0){
-    // coming back: show previous card turning in from the left
+  if (dir > 0){
+    // the next page is already waiting underneath; turn the current one away
+    leafBack.innerHTML = faceHTML(cardNext);
+    leafBack.style.transition = 'none';
+    leafBack.style.transform = 'none';
+    leafBack.style.opacity = '1';
+    leafFront.style.transition = ease;
+    leafFront.style.transform = 'rotateY(-104deg)';
+    leafFront.style.opacity = '0.2';
+  } else {
+    // the previous page comes back from the spine on top of the current one
+    leafBack.innerHTML = faceHTML(cardNow);
+    leafBack.style.transition = 'none';
+    leafBack.style.transform = 'none';
+    leafBack.style.opacity = '1';
+    leafFront.innerHTML = faceHTML(cardNext);
+    leafFront.style.transition = 'none';
+    leafFront.style.opacity = '1';
     leafFront.style.transform = 'rotateY(-104deg)';
     requestAnimationFrame(() => {
-      leafFront.style.transition = 'transform .46s cubic-bezier(.3,.7,.25,1), opacity .3s ease';
+      leafFront.style.transition = ease;
       leafFront.style.transform = 'rotateY(0deg)';
     });
   }
