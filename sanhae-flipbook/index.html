@@ -56,7 +56,7 @@
     padding:2px 6px; border-radius:5px; background:rgba(0,0,0,.42); color:#fff;
     font-size:10px; letter-spacing:.08em;
   }
-  .leaf .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.30) 0%, rgba(0,0,0,0) 38%);}
+  .leaf .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.12) 40%, rgba(0,0,0,0) 62%), linear-gradient(0deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 26%);}
 
   /* cover */
   .cover-text{position:absolute; left:16px; right:16px; top:14px; color:#fff;}
@@ -67,10 +67,11 @@
     text-shadow:0 2px 12px rgba(0,0,0,.35);
   }
   .cover-text .rule{width:56px; height:1px; background:rgba(255,255,255,.6); margin:10px 0 8px;}
-  .cover-text p{margin:0; font-size:13px; letter-spacing:.04em; opacity:.94;}
+  .cover-text p{margin:0; font-size:13px; letter-spacing:.04em; opacity:.96; text-shadow:0 1px 10px rgba(0,0,0,.55);}
   .cover-hint{
     position:absolute; left:0; right:0; bottom:12px; text-align:center; color:#fff;
-    font-size:11px; letter-spacing:.16em; opacity:.9; animation:bob 2.4s ease-in-out infinite;
+    font-size:11px; letter-spacing:.16em; opacity:.92; text-shadow:0 1px 8px rgba(0,0,0,.6);
+    animation:bob 2.4s ease-in-out infinite;
   }
   @keyframes bob{0%,100%{transform:translateY(0); opacity:.75} 50%{transform:translateY(-4px); opacity:1}}
 
@@ -202,6 +203,7 @@ function paint(){
   const nb = CARDS[Math.min(idx + 1, CARDS.length - 1)];
   leafBack.innerHTML = faceHTML(nb);
   elCur.textContent = card.n;
+  if (history.replaceState) history.replaceState(null, '', '#' + card.n);
   elBar.style.width = (card.n / CARDS.length * 100) + '%';
   elSec.textContent = card.sec || (card.kind === 'end' ? 'THE END' : '');
   elCap.textContent = card.kind === 'cover' ? '산해의 토론토, 겨울 수첩' : (card.kind === 'end' ? '엔딩 카드' : card.cap);
@@ -330,7 +332,18 @@ CARDS.forEach(c => {
 });
 setTimeout(() => loading.classList.add('gone'), 2500);
 
+function jumpTo(n){
+  const i = CARDS.findIndex(c => c.n === n);
+  if (i >= 0){ idx = i; paint(); }
+}
+window.addEventListener('hashchange', () => {
+  const m = location.hash.match(/^#(\d{1,2})$/);
+  if (m) jumpTo(parseInt(m[1], 10));
+});
+
 paint();
+const m0 = location.hash.match(/^#(\d{1,2})$/);
+if (m0) jumpTo(parseInt(m0[1], 10));
 setTimeout(() => { btnPlay.focus({preventScroll:true}); btnPlay.blur(); }, 400);
 </script>
 </body>
