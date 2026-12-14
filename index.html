@@ -243,8 +243,8 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <header>
     <div class="topline">
-      <span class="badge">🔥 24일 연속</span>
-      <span class="badge plain">2026. 12. 14. 월요일</span>
+      <span class="badge">🔥 25일 연속</span>
+      <span class="badge plain">2026. 12. 15. 화요일</span>
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
@@ -267,7 +267,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>월요일 · 바쁜 하루 응원 &amp; 쉬운 반도체 뉴스</small>
+      오늘의 3문장<small>화요일 · 라오스 첫인사 &amp; 쉬운 증시 뉴스</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 11일 · 12월 1일 7문장</small>
@@ -296,41 +296,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-14";
+  var TODAY = "2026-12-15";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 월요일 · 바쁜 하루 응원 & 쉬운 반도체 뉴스 · 2026년 12월 14일 (24일째)",
+      note: "오늘의 3문장 · 화요일 · 일상 & 라오스 워크숍 첫인사 & 쉬운 증시 뉴스 · 2026년 12월 15일 (25일째)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "Today is a busy day.",
-          ipa: "/təˈdeɪ ɪz ə ˈbɪzi deɪ/",
-          ko: '터<b>데이</b> 이즈 어 <b>비</b>지 <b>데이</b> ↘',
-          mean: "오늘은 바쁜 날이에요.",
-          tag: "월요일 일상 ①",
-          chips: [["Today","오늘"],["is","이다"],["a busy day","바쁜 날"]],
-          tip: "<b>busy</b>는 ‘부지’가 아니라 ‘<b>비</b>지’로 읽어요. <b>day</b>는 끝을 끌지 말고 깔끔하게 내려 주세요."
+          en: "I am ready for today.",
+          ipa: "/aɪ æm ˈredi fɔːr təˈdeɪ/",
+          ko: '아이 앰 <b>레</b>디 포 터<b>데이</b> ↘',
+          mean: "오늘 하루 준비됐어요.",
+          tag: "화요일 일상 ①",
+          chips: [["I am","나는 ~이다"],["ready","준비된"],["for today","오늘을 위해"]],
+          tip: "<b>ready</b>는 ‘<b>레</b>디’로 첫 글자에 힘을 주고, <b>for</b>는 약하게 ‘포’처럼 이어 주세요."
         },
         {
-          en: "Step by step, we can do it.",
-          ipa: "/step baɪ step wi kæn duː ɪt/",
-          ko: '<b>스텝</b> 바이 <b>스텝</b> ↗ 위 캔 <b>두</b> 잇 ↘',
-          mean: "한 걸음씩, 우리는 해낼 수 있어요.",
-          tag: "월요일 응원 ②",
-          chips: [["Step by step","한 걸음씩"],["we","우리는"],["can do it","해낼 수 있다"]],
-          tip: "<b>Step by step</b>은 살짝 올려 끊어 읽고, <b>do it</b>은 ‘두잇’처럼 이어서 힘 있게 말해 보세요."
+          en: "Hello, I am a school librarian.",
+          ipa: "/həˈloʊ aɪ æm ə skuːl laɪˈbreriən/",
+          ko: '헬<b>로우</b> ↗ 아이 앰 어 <b>스쿨</b> 라이<b>브레</b>리언 ↘',
+          mean: "안녕하세요, 저는 학교 사서교사입니다.",
+          tag: "🇱🇦 라오스 워크숍 ①",
+          chips: [["Hello","안녕하세요"],["I am","저는 ~입니다"],["a school librarian","학교 사서교사"]],
+          tip: "<b>librarian</b>은 ‘라이<b>브레</b>리언’처럼 가운데 <b>브레</b>에 강세를 주면 아주 또렷하게 들려요."
         },
         {
-          en: "Chip stocks rose in the US.",
-          ipa: "/tʃɪp stɑːks roʊz ɪn ðə juːˈes/",
-          ko: '<b>칩</b> <b>스탁스</b> <b>로우즈</b> 인 더 유<b>에스</b> ↘',
-          mean: "미국에서 반도체 주식이 올랐어요.",
+          en: "Tech stocks went up today.",
+          ipa: "/tek stɑːks went ʌp təˈdeɪ/",
+          ko: '<b>테크</b> <b>스탁스</b> 웬트 <b>업</b> 터<b>데이</b> ↘',
+          mean: "오늘 기술주가 올랐어요.",
           tag: "📰 쉬운 경제 뉴스 ③",
-          chips: [["Chip stocks","반도체 주식이"],["rose","올랐다"],["in the US","미국에서"]],
-          tip: "<b>Chip</b>은 입을 살짝 앞으로 내밀며 ‘<b>칩</b>’, <b>stocks</b>는 ‘<b>스탁</b>스’로 발음해요. <b>US</b>는 뒤쪽 <b>에스</b>에 힘을 줘요."
+          chips: [["Tech stocks","기술주가"],["went up","올랐다"],["today","오늘"]],
+          tip: "<b>went up</b>은 끊지 말고 ‘웬<b>텁</b>’처럼 부드럽게 이어서 읽어 보세요."
         }
       ]
     },
