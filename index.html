@@ -1072,7 +1072,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
     for(var i=0;i<SETS.length;i++){
       if(SETS[i].id === id) allPlayLbl.textContent = SETS[i].allLabel;
     }
-    try{ window.localStorage.setItem("wpe_tab", id); }catch(e){}
+    try{ window.localStorage.setItem("wpe_tab", id); window.localStorage.setItem("wpe_tab_day", TODAY); }catch(e){}
   }
 
   $all(".tab").forEach(function(t){
@@ -1086,8 +1086,14 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   });
 
   var savedTab = "daily";
-  try{ savedTab = window.localStorage.getItem("wpe_tab") || "daily"; }catch(e){}
+  var savedDay = "";
+  try{
+    savedTab = window.localStorage.getItem("wpe_tab") || "daily";
+    savedDay = window.localStorage.getItem("wpe_tab_day") || "";
+  }catch(e){}
   if(savedTab !== "daily" && savedTab !== "morning") savedTab = "daily";
+  /* 날이 바뀌면 언제나 오늘의 3문장부터 열려요 */
+  if(savedDay !== TODAY) savedTab = "daily";
   setTab(savedTab);
 
   /* ---------------- 첫 안내 ---------------- */
