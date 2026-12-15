@@ -664,7 +664,11 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   function speak(text, rate, onend){
     if(!canSpeak()){
-      say(null, "이 브라우저에서는 소리가 나오지 않아요. 크롬(Chrome) 앱에서 열어 주세요.", "warn");
+      /* 이 화면(앱 미리보기 등)이 기기 음성을 막는 경우 — 말없이 넘어가지 않고 어디로 가면 되는지 알려 줍니다 */
+      if(noticeEl){
+        noticeEl.hidden = false;
+        noticeEl.innerHTML = "이 화면에서는 소리가 나오지 않아요. 크롬(Chrome) 앱에서 <b>https://libraryeun.github.io/english-pronounce/</b> 를 열어 주세요.";
+      }
       return;
     }
     try{ window.speechSynthesis.cancel(); }catch(e){}
