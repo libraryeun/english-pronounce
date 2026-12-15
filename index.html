@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF7EE">
-<title>왕초보 영어 발음 체크 · 12월 12일 (3문장 + 내 아침 이야기)</title>
-<meta name="description" content="오늘의 왕초보 영어 3문장(토요일 · 외출 준비와 쉬운 유가 뉴스)과 내 아침 이야기 7문장(12월 11일 3문장 + 12월 1일 4문장)을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
+<title>왕초보 영어 발음 체크 · 12월 16일 (3문장 + 내 아침 이야기)</title>
+<meta name="description" content="오늘의 왕초보 영어 3문장(비 오는 수요일 · 라오스 워크숍 ② & 쉬운 증시 뉴스)과 내 아침 이야기 7문장(12월 11일 3문장 + 12월 1일 4문장)을 듣고, 따라 말하고, 녹음해서 내 목소리를 듣고, 자동으로 발음을 채점하는 단일 HTML 학습기.">
 <style>
 /* ==========================================================
    왕초보 영어 발음 체크 학습기 · 단일 HTML
@@ -243,8 +243,8 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <header>
     <div class="topline">
-      <span class="badge">🔥 25일 연속</span>
-      <span class="badge plain">2026. 12. 15. 화요일</span>
+      <span class="badge">🔥 26일 연속</span>
+      <span class="badge plain">2026. 12. 16. 수요일</span>
       <button class="bigbtn" id="bigBtn" type="button">가+ 크게 보기</button>
     </div>
     <h1>왕초보 영어 발음 체크
@@ -267,7 +267,7 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
 
   <div class="tabs" role="tablist" aria-label="오늘의 학습 고르기">
     <button class="tab" id="tab-daily" role="tab" type="button" data-set="daily" aria-selected="true">
-      오늘의 3문장<small>화요일 · 라오스 첫인사 &amp; 쉬운 증시 뉴스</small>
+      오늘의 3문장<small>수요일 · 비 오는 날 우산 &amp; 학교 도서관</small>
     </button>
     <button class="tab" id="tab-morning" role="tab" type="button" data-set="morning" aria-selected="false">
       내 아침 이야기<small>12월 11일 · 12월 1일 7문장</small>
@@ -296,41 +296,41 @@ footer .sign{margin-top:14px;text-align:center;color:#9A9081;font-size:.78rem}
   "use strict";
 
   /* ---------------- 오늘의 학습 두 세트 ---------------- */
-  var TODAY = "2026-12-15";
+  var TODAY = "2026-12-16";
 
   var SETS = [
     {
       id: "daily",
       label: "오늘의 3문장",
-      note: "오늘의 3문장 · 화요일 · 일상 & 라오스 워크숍 첫인사 & 쉬운 증시 뉴스 · 2026년 12월 15일 (25일째)",
+      note: "오늘의 3문장 · 수요일 · 비 오는 날 우산 & 라오스 워크숍 ② & 쉬운 증시 뉴스 · 2026년 12월 16일 (26일째)",
       allLabel: "세 문장 이어 듣기 (천천히)",
       sentences: [
         {
-          en: "I am ready for today.",
-          ipa: "/aɪ æm ˈredi fɔːr təˈdeɪ/",
-          ko: '아이 앰 <b>레</b>디 포 터<b>데이</b> ↘',
-          mean: "오늘 하루 준비됐어요.",
-          tag: "화요일 일상 ①",
-          chips: [["I am","나는 ~이다"],["ready","준비된"],["for today","오늘을 위해"]],
-          tip: "<b>ready</b>는 ‘<b>레</b>디’로 첫 글자에 힘을 주고, <b>for</b>는 약하게 ‘포’처럼 이어 주세요."
+          en: "Don't forget your umbrella.",
+          ipa: "/doʊnt fərˈɡɛt jʊr ʌmˈbrɛlə/",
+          ko: '돈트 퍼<b>겟</b> 유어 엄브<b>렐</b>라 ↘',
+          mean: "우산 잊지 말고 챙기세요.",
+          tag: "비 오는 수요일 ①",
+          chips: [["Don't","하지 마세요"],["forget","잊다"],["your umbrella","당신의 우산"]],
+          tip: "<b>forget</b>은 ‘퍼<b>겟</b>’으로 뒤에 힘을 주고, <b>your umbrella</b>는 ‘유어 엄브<b>렐</b>라’처럼 붙여 읽어요."
         },
         {
-          en: "Hello, I am a school librarian.",
-          ipa: "/həˈloʊ aɪ æm ə skuːl laɪˈbreriən/",
-          ko: '헬<b>로우</b> ↗ 아이 앰 어 <b>스쿨</b> 라이<b>브레</b>리언 ↘',
-          mean: "안녕하세요, 저는 학교 사서교사입니다.",
-          tag: "🇱🇦 라오스 워크숍 ①",
-          chips: [["Hello","안녕하세요"],["I am","저는 ~입니다"],["a school librarian","학교 사서교사"]],
-          tip: "<b>librarian</b>은 ‘라이<b>브레</b>리언’처럼 가운데 <b>브레</b>에 강세를 주면 아주 또렷하게 들려요."
+          en: "This is my school library.",
+          ipa: "/ðɪs ɪz maɪ skuːl ˈlaɪbrɛri/",
+          ko: '디스 이즈 마이 스쿨 <b>라이</b>브러리 ↘',
+          mean: "여기가 제 학교 도서관이에요.",
+          tag: "🇱🇦 라오스 워크숍 ②",
+          chips: [["This is","이것은 ~입니다"],["my school library","제 학교 도서관"]],
+          tip: "<b>library</b>는 ‘<b>라이</b>브러리’로 <b>라이</b>에 힘을 주세요. ‘리브러리’가 아니라 <b>라이</b>가 먼저예요."
         },
         {
-          en: "Tech stocks went up today.",
-          ipa: "/tek stɑːks went ʌp təˈdeɪ/",
-          ko: '<b>테크</b> <b>스탁스</b> 웬트 <b>업</b> 터<b>데이</b> ↘',
-          mean: "오늘 기술주가 올랐어요.",
+          en: "US stocks fell last night.",
+          ipa: "/ˌjuːˈɛs stɑːks fɛl læst naɪt/",
+          ko: '유<b>에스</b> 스탁스 펠 라스트 나잇 ↘',
+          mean: "어젯밤 미국 주식이 내렸어요.",
           tag: "📰 쉬운 경제 뉴스 ③",
-          chips: [["Tech stocks","기술주가"],["went up","올랐다"],["today","오늘"]],
-          tip: "<b>went up</b>은 끊지 말고 ‘웬<b>텁</b>’처럼 부드럽게 이어서 읽어 보세요."
+          chips: [["US stocks","미국 주식들이"],["fell","내렸다"],["last night","어젯밤에"]],
+          tip: "<b>US</b>는 ‘유<b>에스</b>’로 또박또박, <b>fell</b>은 ‘펠’로 짧게 내려요. <b>last night</b>는 ‘라슨나잇’처럼 이어 읽어요."
         }
       ]
     },
