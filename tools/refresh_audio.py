@@ -40,13 +40,12 @@ def daily_sentences(html):
     start = html.find('id: "daily"')
     if start < 0:
         raise SystemExit("daily 세트를 찾지 못했어요.")
-    seg = html[start:start + 12000]
+    # 다음 세트(`id: "..."`)가 시작되기 전까지만 봅니다.
+    # (예전에는 400자 안의 `]`로 끝을 판단했는데, tip이 길면 다음 세트 문장까지 새어 들어갔어요.)
+    nxt = html.find('id: "', start + len('id: "daily"'))
+    seg = html[start:nxt] if nxt > 0 else html[start:start + 12000]
     en_block = seg[seg.find("sentences: ["):]
-    out = []
-    for m in re.finditer(r'\n\s*en: "(.*?)",', en_block):
-        out.append(m.group(1))
-        if "]" in en_block[m.end():m.end() + 400] and re.search(r'\n\s*\]\s*\n', en_block[m.end():m.end() + 400]):
-            break
+    out = re.findall(r'\n\s*en: "(.*?)",', en_block)
     if not out:
         raise SystemExit("문장(en)을 읽지 못했어요.")
     return out
